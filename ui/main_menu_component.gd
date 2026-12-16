@@ -1,8 +1,6 @@
 class_name MainMenuComponent
 extends Control
 
-signal game_started
-
 @export_group("Credits")
 @export_file var dev_credits
 @export_file var audio_credits
@@ -10,6 +8,7 @@ signal game_started
 @export_file var art_credits
 @export_file var ui_credits
 
+var game_scene_UID: String = "uid://d0syuhjbojpi4"
 var game_name: String = ProjectSettings.get_setting("application/config/name")
 
 @onready var credits: Node = %CreditsOverlay
@@ -41,17 +40,12 @@ func _on_credits_button_pressed() -> void:
 ## start new game
 func _on_start_button_pressed() -> void:
 	AudioManager.ui_button_clicked()
-	game_started.emit()
+	SceneLoader.load_scene(game_scene_UID)
 
 
 func _on_back_button_pressed() -> void:
 	AudioManager.ui_button_clicked()
 	credits.visible = false
-
-
-#
-func _on_hide_main_menu() -> void:
-	self.queue_free()
 
 
 func _on_meta_clicked(meta):
