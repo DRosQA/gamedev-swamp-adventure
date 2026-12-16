@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dcn30nee5p8f3"]
+
+[ext_resource type="Script" uid="uid://bvop5xfkemuoc" path="res://core/components/opening_component.gd" id="1_gor3g"]
+
+[node name="OpeningComponent" type="Node2D" unique_id=1409609623]
+script = ExtResource("1_gor3g")

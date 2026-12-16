@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bgdfx7t6ffjht" path="res://ui/main_menu_component.gd" id="1_whhmt"]
 [ext_resource type="Texture2D" uid="uid://bmemcl3fj0pfc" path="res://assets/background/parallax_forest_middle.png" id="3_p0odq"]
 [ext_resource type="Texture2D" uid="uid://b0kgfgevqjdea" path="res://assets/background/parallax_forest_light.png" id="4_1nt8d"]
+[ext_resource type="Theme" uid="uid://va163udheh38" path="res://assets/styles/main_theme.tres" id="5_ho8vd"]
 [ext_resource type="Texture2D" uid="uid://cv5fyokkct2m4" path="res://assets/background/parallax_forest_front.png" id="5_swfpx"]
 [ext_resource type="Script" uid="uid://dbap0gqox0ty1" path="res://addons/markdownlabel/markdownlabel.gd" id="5_sx51y"]
 [ext_resource type="Script" uid="uid://dcx7crs23nf4" path="res://addons/markdownlabel/header_formats/h1_format.gd" id="6_ho8vd"]
@@ -111,6 +112,8 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 size_flags_vertical = 2
+theme = ExtResource("5_ho8vd")
+theme_type_variation = &"SolidPanel"
 
 [node name="TitleLabel" type="Label" parent="MarginContainer/VBoxContainer/TitlePanel" unique_id=116485183]
 unique_name_in_owner = true
@@ -180,6 +183,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 size_flags_vertical = 0
+theme_type_variation = &"SolidPanel"
 
 [node name="TitleLabel" type="Label" parent="CreditsOverlay/MarginContainer/VBoxContainer/TitlePanel" unique_id=90888587]
 layout_mode = 2
@@ -213,6 +217,8 @@ current_tab = 0
 
 [node name="Dev" type="MarginContainer" parent="CreditsOverlay/MarginContainer/VBoxContainer/Credits" unique_id=46451730]
 layout_mode = 2
+theme = ExtResource("5_ho8vd")
+theme_type_variation = &"ContainerWithScroll"
 metadata/_tab_index = 0
 
 [node name="Dev" type="RichTextLabel" parent="CreditsOverlay/MarginContainer/VBoxContainer/Credits/Dev" unique_id=327166651]
@@ -232,6 +238,7 @@ metadata/_custom_type_script = "uid://dbap0gqox0ty1"
 [node name="Audio" type="MarginContainer" parent="CreditsOverlay/MarginContainer/VBoxContainer/Credits" unique_id=1843086703]
 visible = false
 layout_mode = 2
+theme_type_variation = &"ContainerWithScroll"
 metadata/_tab_index = 1
 
 [node name="Audio" type="RichTextLabel" parent="CreditsOverlay/MarginContainer/VBoxContainer/Credits/Audio" unique_id=469906733]
@@ -251,6 +258,7 @@ metadata/_custom_type_script = "uid://dbap0gqox0ty1"
 [node name="Sprites" type="MarginContainer" parent="CreditsOverlay/MarginContainer/VBoxContainer/Credits" unique_id=1077320486]
 visible = false
 layout_mode = 2
+theme_type_variation = &"ContainerWithScroll"
 metadata/_tab_index = 2
 
 [node name="Sprites" type="RichTextLabel" parent="CreditsOverlay/MarginContainer/VBoxContainer/Credits/Sprites" unique_id=830941234]
@@ -270,6 +278,7 @@ metadata/_custom_type_script = "uid://dbap0gqox0ty1"
 [node name="Art" type="MarginContainer" parent="CreditsOverlay/MarginContainer/VBoxContainer/Credits" unique_id=1660411237]
 visible = false
 layout_mode = 2
+theme_type_variation = &"ContainerWithScroll"
 metadata/_tab_index = 3
 
 [node name="Art" type="RichTextLabel" parent="CreditsOverlay/MarginContainer/VBoxContainer/Credits/Art" unique_id=133850991]
@@ -289,6 +298,7 @@ metadata/_custom_type_script = "uid://dbap0gqox0ty1"
 [node name="UI elements" type="MarginContainer" parent="CreditsOverlay/MarginContainer/VBoxContainer/Credits" unique_id=1231815932]
 visible = false
 layout_mode = 2
+theme_type_variation = &"ContainerWithScroll"
 metadata/_tab_index = 4
 
 [node name="UI" type="RichTextLabel" parent="CreditsOverlay/MarginContainer/VBoxContainer/Credits/UI elements" unique_id=1067298544]

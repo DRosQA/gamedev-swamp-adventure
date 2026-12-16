@@ -14,10 +14,10 @@ func _process(delta):
 
 
 func _on_detection_area_entered(body):
-	if body.is_in_group("Players"):
+	if body.is_in_group("players") or body is Player:
 		can_appear = true
 
 
 func _on_detection_area_exited(body):
-	if body.is_in_group("Players"):
+	if body.is_in_group("players") or body is Player:
 		can_appear = false

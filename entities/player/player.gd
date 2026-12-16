@@ -1,4 +1,4 @@
-extends Node
+class_name Player extends Node
 
 enum Animations {
 	IDLE,
@@ -64,6 +64,7 @@ func _ready() -> void:
 		JUMP_COMPONENT.jump_time_to_desc,
 	)
 	_connect_component_signals()
+	add_to_group("players")
 
 
 func _process(_delta: float) -> void:

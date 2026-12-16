@@ -5,7 +5,6 @@ extends Node
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	AudioManager.play_music(AudioManager.level_music_uid)
 	AudioManager.play_sound(AudioManager.level_ambiance_uid, "Ambiance")
 
 
