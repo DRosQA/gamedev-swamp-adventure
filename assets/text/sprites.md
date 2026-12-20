@@ -1,2 +1,3 @@
 - Froglet character sprite by [LukasLundin](https://lukaslundin.itch.io/)
 - Peaceful nightfield spritesheet by [Trixie](https://trixelized.itch.io/)
+- Fruit assets by [dantePixel](https://dantepixels.itch.io/)

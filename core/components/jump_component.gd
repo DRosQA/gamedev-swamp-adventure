@@ -1,14 +1,14 @@
 class_name JumpComponent extends Node
 
 signal has_jumped
-signal has_landed
+signal landed
 
 @export var JUMP_MAX_HEIGHT: float = 70 ## in pixels, I believe, since velocity is in px/sec
 
 var can_air_jump: bool = true
 var current_consecutive_jumps: int = 0
 var max_air_jumps: int = 1
-var currently_landing: bool
+var has_landed: bool
 
 ## these are just magic numbers. They feel good and juicy
 @onready var jump_time_to_apex: float = JUMP_MAX_HEIGHT / 150 ## in seconds, I think
@@ -19,22 +19,20 @@ var currently_landing: bool
 
 
 func handle_jump(body: CharacterBody2D, is_airborne: bool, want_to_jump: bool) -> void:
-	if (want_to_jump
-			and (not is_airborne or (can_air_jump and current_consecutive_jumps < max_air_jumps))):
-		current_consecutive_jumps += 1
-		has_jumped.emit()
-		body.velocity.y = jump_velocity
+	if (want_to_jump and
+		(not is_airborne or (can_air_jump and current_consecutive_jumps <= max_air_jumps))):
+			current_consecutive_jumps += 1
+			has_jumped.emit()
+			body.velocity.y = jump_velocity
 
 
 func handle_landing(is_airborne: bool)-> void:
-	if not is_airborne:
-		if currently_landing:
-			has_landed.emit()
-			currently_landing = false
-	else:
-		if not currently_landing:
-			current_consecutive_jumps = 0
-			currently_landing = true
+	if not is_airborne and has_landed:
+		current_consecutive_jumps = 0
+		landed.emit()
+		has_landed = false
+	if is_airborne and not has_landed:
+		has_landed = true
 
 
 func enable_air_jumps(enabled: bool = true) -> void:

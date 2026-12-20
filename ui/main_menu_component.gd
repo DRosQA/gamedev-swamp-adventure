@@ -15,14 +15,18 @@ var game_name: String = ProjectSettings.get_setting("application/config/name")
 
 
 func _ready() -> void:
-	AudioManager.play_music(AudioManager.menu_music_uid)
+	credits.visible = false
 	%TitleLabel.text = game_name
 	%Dev.display_file(dev_credits)
 	%Audio.display_file(audio_credits)
 	%Art.display_file(art_credits)
 	%Sprites.display_file(sprite_credits)
 	%UI.display_file(ui_credits)
-	credits.visible = false
+
+
+func _enter_tree() -> void:
+	get_tree().paused = false
+	AudioManager.play_music(AudioManager.menu_music_uid)
 	Animate.fade_from_down(%Menu, 2.0)
 	Animate.fade_from_up(%TitlePanel, 2.0)
 

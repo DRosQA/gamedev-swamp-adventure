@@ -18,16 +18,17 @@
 [ext_resource type="Texture2D" uid="uid://cv5fyokkct2m4" path="res://assets/background/parallax_forest_front.png" id="17_e668e"]
 [ext_resource type="Script" uid="uid://bddw1scqp2tyx" path="res://core/levels/level_components/level_end.gd" id="17_tgcid"]
 
-[sub_resource type="Gradient" id="Gradient_dqc20"]
-offsets = PackedFloat32Array(0, 0.24692623)
-colors = PackedColorArray(0.050980393, 0.050980393, 0.050980393, 1, 0, 0.239216, 0.243137, 0.00784314)
+[sub_resource type="Gradient" id="Gradient_r2kkw"]
+colors = PackedColorArray(0, 0.239216, 0.243137, 1, 0.670588, 1, 1, 0)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_tgcid"]
-gradient = SubResource("Gradient_dqc20")
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_6mxu4"]
+gradient = SubResource("Gradient_r2kkw")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u0ya7"]
 
 [sub_resource type="Gradient" id="Gradient_tgcid"]
-offsets = PackedFloat32Array(0.8043033, 1)
-colors = PackedColorArray(0, 0.239216, 0.243137, 0.00784314, 0.050980393, 0.050980393, 0.050980393, 1)
+offsets = PackedFloat32Array(0.17259787, 0.5854092)
+colors = PackedColorArray(0, 0.239216, 0.243137, 0.00784314, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_nuhbu"]
 gradient = SubResource("Gradient_tgcid")
@@ -40,30 +41,23 @@ distance = 0.095947266
 normal = Vector2(-1, 0)
 distance = 0.095947266
 
-[sub_resource type="Gradient" id="Gradient_r2kkw"]
-colors = PackedColorArray(0, 0.239216, 0.243137, 1, 0.670588, 1, 1, 0)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_6mxu4"]
-gradient = SubResource("Gradient_r2kkw")
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_u0ya7"]
-
-[node name="LevelComponent" type="Node" unique_id=1669613363 node_paths=PackedStringArray("player_spawn")]
+[node name="LevelComponent" type="Node" unique_id=1669613363]
+process_mode = 1
 script = ExtResource("1_6mxu4")
-player_spawn = NodePath("PlayerSpawn")
 
 [node name="ParallaxBackground2" type="Node2D" parent="." unique_id=1328227264]
 metadata/_edit_lock_ = true
 metadata/_edit_group_ = true
 
 [node name="Far" type="Parallax2D" parent="ParallaxBackground2" unique_id=583448336]
+process_mode = 1
 modulate = Color(0.7254902, 1, 1, 1)
-repeat_size = Vector2(300, 0)
+repeat_size = Vector2(640, 0)
 repeat_times = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground2/Far" unique_id=419980897]
 z_index = -10
-scale = Vector2(2.1176472, 2.0000002)
+scale = Vector2(2.3294115, 2.2)
 texture = ExtResource("14_tgcid")
 centered = false
 
@@ -130,53 +124,12 @@ metadata/_edit_use_anchors_ = true
 unique_name_in_owner = true
 position = Vector2(64, 296)
 
-[node name="LevelBounds" type="Node" parent="." unique_id=1333899990]
-
-[node name="Darkness" type="TextureRect" parent="LevelBounds" unique_id=1247217517]
-modulate = Color(1, 1, 1, 0.8784314)
-z_index = 1
-anchors_preset = 9
-anchor_bottom = 1.0
-offset_right = 256.0
-grow_vertical = 2
-offset_transform_rotation = 1.5707964
-texture = SubResource("GradientTexture1D_tgcid")
-metadata/_edit_lock_ = true
-
-[node name="DarknessEnd" type="TextureRect" parent="LevelBounds" unique_id=81108014]
-modulate = Color(1, 1, 1, 0.8862745)
-z_index = 1
-anchors_preset = 11
-anchor_left = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -256.0
-grow_horizontal = 0
-grow_vertical = 2
-offset_transform_rotation = 1.5707964
-texture = SubResource("GradientTexture1D_nuhbu")
-metadata/_edit_lock_ = true
-
-[node name="Collision" type="StaticBody2D" parent="LevelBounds" unique_id=1159800313]
-position = Vector2(8, 304)
-collision_layer = 5
-collision_mask = 0
-metadata/_edit_lock_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="LevelBounds/Collision" unique_id=1618520560]
-shape = SubResource("WorldBoundaryShape2D_u0ya7")
-
-[node name="CollisionShape2DEnd" type="CollisionShape2D" parent="LevelBounds/Collision" unique_id=1838762251]
-position = Vector2(631.70544, 7.212616)
-shape = SubResource("WorldBoundaryShape2D_tgcid")
-
 [node name="BackgroundTiles2" type="TileMapLayer" parent="." unique_id=714628185]
 modulate = Color(0.5019608, 0.99607843, 1, 1)
 z_as_relative = false
 texture_filter = 1
 use_parent_material = true
 position = Vector2(1, 1)
-tile_map_data = PackedByteArray("AAAKABAAAQAAAAUAAAAKABEAAQAAAAYAAAAKABIAAQAAAAcAAAAKABMAAQAAAAgAAAALABAAAQABAAUAAAALABEAAQABAAYAAAALABIAAQABAAcAAAALABMAAQABAAgAAAAMABAAAQACAAUAAAAMABEAAQACAAYAAAAMABIAAQACAAcAAAAMABMAAQACAAgAAAANABAAAQADAAUAAAANABEAAQADAAYAAAANABIAAQADAAcAAAANABMAAQADAAgAAAA=")
 tile_set = ExtResource("2_nuhbu")
 collision_enabled = false
 
@@ -186,7 +139,6 @@ z_as_relative = false
 texture_filter = 1
 use_parent_material = true
 position = Vector2(1, 1)
-tile_map_data = PackedByteArray("AAD8/w0AAQALAAIAAAD8/w4AAQALAAMAAAD8/w8AAQALAAQAAAD8/xMAAQALAAgAAAD9/wwAAQAMAAEAAAD9/w0AAQAMAAIAAAD9/w4AAQAMAAMAAAD9/w8AAQAMAAQAAAD9/xAAAQAMAAUAAAD9/xEAAQAMAAYAAAD9/xMAAQAMAAgAAAD+/wsAAQANAAAAAAD+/wwAAQANAAEAAAD+/w0AAQANAAIAAAD+/w4AAQANAAMAAAD+/w8AAQANAAQAAAD+/xAAAQANAAUAAAD+/xEAAQANAAYAAAD+/xIAAQANAAcAAAD+/xMAAQANAAgAAAD//wsAAQAOAAAAAAD//wwAAQAOAAEAAAD//w0AAQAOAAIAAAD//w4AAQAOAAMAAAD//w8AAQAOAAQAAAD//xAAAQAOAAUAAAD//xEAAQAOAAYAAAD//xIAAQAOAAcAAAD//xMAAQAOAAgAAAAAAAsAAQAPAAAAAAAAAAwAAQAPAAEAAAAAAA0AAQAPAAIAAAAAAA4AAQAPAAMAAAAAAA8AAQAPAAQAAAAAABAAAQAPAAUAAAAAABEAAQAPAAYAAAAAABIAAQAPAAcAAAAAABMAAQAPAAgAAAABAAwAAQAQAAEAAAABAA0AAQAQAAIAAAABAA4AAQAQAAMAAAABAA8AAQAQAAQAAAABABAAAQAQAAUAAAABABEAAQAQAAYAAAABABMAAQAQAAgAAAACAA0AAQARAAIAAAACAA4AAQARAAMAAAACABMAAQARAAgAAAARABIAAQAHAAUAAAARABMAAQAHAAYAAAASABIAAQAIAAUAAAASABMAAQAIAAYAAAATABIAAQAJAAUAAAATABMAAQAJAAYAAAAiABMAAQAEAAgAAAAjABMAAQAFAAgAAAAkABMAAQAGAAgAAAAlABIAAQAHAAcAAAAlABMAAQAHAAgAAAAmABMAAQAIAAgAAAAkABIAAQAGAAcAAAA=")
 tile_set = ExtResource("2_nuhbu")
 collision_enabled = false
 
@@ -317,7 +269,6 @@ z_index = 10
 texture_filter = 1
 use_parent_material = true
 position = Vector2(1, 1)
-tile_map_data = PackedByteArray("AAAhABQAAQAAAAIAAAAhABUAAQAAAAMAAAAeABMAAQABAAQAAAASABMAAQAAAAQAAAAnABMAAQAJAAgAAAAJABMAAQAJAAcAAAANABMAAQAJAAcAAAACABMAAQAEAAYAAAADABMAAQAFAAYAAAAEABMAAQAGAAYAAAAPABMAAQAEAAYAAAAQABMAAQAFAAYAAAARABMAAQAGAAYAAAAXABMAAQABAAMAACA=")
 tile_set = ExtResource("2_nuhbu")
 collision_enabled = false
 
@@ -326,7 +277,6 @@ z_as_relative = false
 texture_filter = 1
 use_parent_material = true
 position = Vector2(1, 1)
-tile_map_data = PackedByteArray("AAAAABIAAQADAAMAAAAAABMAAQADAAQAAAABABIAAQAEAAMAAAABABMAAQAEAAQAAAAHABEAAQAFAAQAAAAIABEAAQAGAAQAAAAKABEAAQAIAAQAAAALABEAAQAJAAQAAAAJABEAAQAHAAQAAAAQAA0AAQAFAAQAAAARAA0AAQAJAAQAAAAIAAkAAQAFAAQAAAAJAAkAAQAGAAQAAAAKAAkAAQAHAAQAAAALAAkAAQAIAAQAAAAMAAkAAQAJAAQAAAAXAAYAAQAFAAQAAAAYAAYAAQAGAAQAAAAZAAYAAQAHAAQAAAAaAAYAAQAIAAQAAAAbAAYAAQAJAAQAAAA=")
 tile_set = ExtResource("2_nuhbu")
 
 [node name="Ground" type="TileMapLayer" parent="." unique_id=118488795]
@@ -335,7 +285,7 @@ z_as_relative = false
 texture_filter = 1
 use_parent_material = true
 position = Vector2(1, 1)
-tile_map_data = PackedByteArray("AAAAABQAAQAAAAkAAAABABQAAQAAAAkAAAACABQAAQAMAAkAAAADABQAAQANAAkAAAAEABQAAQAOAAkAAAAFABQAAQAPAAkAAAAGABQAAQAQAAkAAAAHABQAAQARAAkAAAAIABQAAQAEAAkAAAAJABQAAQAFAAkAAAAKABQAAQAGAAkAAAALABQAAQAHAAkAAAALABUAAQAAAAkAAAAMABQAAQALAAkAAAAMABUAAQAAAAkAAAANABQAAQALAAkAAAANABUAAQAAAAkAAAAOABQAAQAMAAkAAAAOABUAAQAAAAkAAAAPABQAAQANAAkAAAAPABUAAQACAAoAAAAQABQAAQAEAAkAAAAQABUAAQADAAoAAAARABQAAQAFAAkAAAARABUAAQAAAAkAAAASABQAAQAGAAkAAAASABUAAQAAAAkAAAATABQAAQAHAAkAAAATABUAAQAAAAkAAAAUABQAAQAIAAkAAAAUABUAAQAAAAkAAAAVABQAAQAJAAkAAAAVABUAAQAAAAkAAAAWABQAAQAKAAkAAAAWABUAAQAAAAkAAAAXABQAAQAAAAkAAAAXABUAAQAAAAkAAAAYABQAAQAEAAoAAAAYABUAAQAAAAkAAAAZABQAAQAFAAoAAAAZABUAAQAAAAkAAAAaABQAAQAAAAkAAAAaABUAAQAAAAkAAAAbABUAAQAAAAkAAAAcABQAAQACAAoAAAAcABUAAQAAAAkAAAAdABQAAQADAAoAAAAdABUAAQAAAAkAAAAeABQAAQAAAAkAAAAeABUAAQAAAAkAAAAfABQAAQAMAAkAAAAfABUAAQACAAoAAAAgABQAAQANAAkAAAAgABUAAQADAAoAAAAhABQAAQAOAAkAAAAhABUAAQAAAAkAAAAiABQAAQAPAAkAAAAiABUAAQAAAAkAAAAjABQAAQAQAAkAAAAjABUAAQAAAAkAAAAkABQAAQARAAkAAAAkABUAAQAAAAkAAAAlABQAAQAAAAkAAAAlABUAAQAAAAkAAAAmABQAAQABAAoAAAAmABUAAQAAAAkAAAAnABQAAQAAAAkAAAAnABUAAQAAAAkAAAAKABUAAQAAAAkAAAAJABUAAQAAAAkAAAAIABUAAQAAAAkAAAAHABUAAQAAAAkAAAAGABUAAQAAAAkAAAAFABUAAQAAAAkAAAAEABUAAQAAAAkAAAADABUAAQAAAAkAAAACABUAAQAFAAoAAAABABUAAQAEAAoAAAAAABUAAQAAAAkAAAAbABQAAQAGAAkAAAA=")
+tile_map_data = PackedByteArray("AAAnABUAAQAAAAkAAAAnABQAAQAEAAkAAAAmABUAAQAAAAkAAAAmABQAAQAMAAkAAAAlABQAAQAAAAkABAAkABQAAQANAAkAAAAjABQAAQAEAAkAAAAiABQAAQAQAAkAAAAhABQAAQAPAAkAAAAgABQAAQAOAAkAAAAfABQAAQANAAkAAAAeABQAAQAMAAkAAAAdABQAAQAAAAkAAAAcABQAAQAAAAkAAAAbABQAAQAAAAkAAAAaABQAAQAAAAkAAAAZABQAAQAAAAkAAAAYABQAAQAAAAkAAAAXABQAAQAAAAkAAAAWABQAAQAAAAkABAAVABQAAQALAAkAAAAUABQAAQAKAAkAAAATABQAAQAJAAkAAAASABQAAQAIAAkAAAARABQAAQAHAAkAAAAQABQAAQAAAAkAAAAPABQAAQAAAAkAAAAOABQAAQAAAAkAAAANABQAAQAAAAkAAAAMABQAAQADAAkAAAALABQAAQACAAkAAAAKABQAAQABAAkAAAAJABQAAQAAAAkAAAAIABQAAQAAAAkAAAAHABQAAQAAAAkAAAAGABQAAQAAAAkAAAAFABQAAQAAAAkAAAAEABQAAQAAAAkAAAADABQAAQAAAAkAAAACABQAAQAAAAkAAAABABQAAQAAAAkAAAAAABQAAQAQAAkAAAAAABUAAQAAAAkAAAABABUAAQAAAAkAAAACABUAAQAAAAkAAAADABUAAQAAAAkAAAAEABUAAQAEAAoAAAAFABUAAQAFAAoAAAAGABUAAQAAAAkAAAAHABUAAQAAAAkAAAAIABUAAQAAAAkAAAAJABUAAQAAAAkAAAAKABUAAQAAAAkAAAALABUAAQAAAAkAAAAMABUAAQAAAAkAAAANABUAAQACAAoAAAAOABUAAQADAAoAAAAPABUAAQAAAAkAAAAQABUAAQAAAAkAAAARABUAAQAAAAkAAAASABUAAQAAAAkAAAATABUAAQAAAAkAAAAUABUAAQAAAAkAAAAVABUAAQAAAAkAAAAWABUAAQAAAAkAAAAXABUAAQAAAAkAAAAYABUAAQAAAAkAAAAZABUAAQAAAAkAAAAaABUAAQAAAAkAAAAbABUAAQAAAAkAAAAcABUAAQAAAAkAAAAdABUAAQAAAAkAAAAeABUAAQAAAAkAAAAfABUAAQAAAAkAAAAgABUAAQAAAAkAAAAhABUAAQAAAAkAAAAiABUAAQAAAAkAAAAjABUAAQAAAAkAAAAkABUAAQAAAAkAAAAlABUAAQAAAAkAAAD//xUAAQAAAAkAAAD//xQAAQAEAAkAAAD+/xUAAQAAAAkAAAD+/xQAAQAEAAkAAAD9/xUAAQAAAAkAAAD9/xQAAQANAAkAAAAqABUAAQAAAAkAAAAqABQAAQAOAAkAAAApABUAAQAAAAkAAAApABQAAQAAAAkABAAoABUAAQAAAAkAAAAoABQAAQAAAAkABAD8/wAAAQABAAMAAAD8/xQAAQAAAAkAAAD8/xUAAQAAAAkAAAArABUAAQAAAAkAAAArABQAAQAAAAkAAAA=")
 tile_set = ExtResource("2_nuhbu")
 
 [node name="LevelEnd" type="Node2D" parent="." unique_id=821571011]
@@ -346,3 +296,55 @@ script = ExtResource("17_tgcid")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LevelEnd/Area2D" unique_id=334633553]
 shape = SubResource("RectangleShape2D_u0ya7")
+
+[node name="LevelBounds" type="Node" parent="." unique_id=1333899990]
+
+[node name="DarknessStart" type="TextureRect" parent="LevelBounds" unique_id=1491306016]
+modulate = Color(1, 1, 1, 0.8862745)
+z_index = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -776.0
+offset_top = -64.0
+offset_right = -520.0
+offset_bottom = 160.0
+grow_horizontal = 0
+grow_vertical = 2
+offset_transform_rotation = 1.5707964
+texture = SubResource("GradientTexture1D_nuhbu")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="DarknessEnd" type="TextureRect" parent="LevelBounds" unique_id=81108014]
+modulate = Color(1, 1, 1, 0.8862745)
+z_index = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -128.0
+offset_top = -64.0
+offset_right = 128.0
+offset_bottom = 160.0
+grow_horizontal = 0
+grow_vertical = 2
+offset_transform_rotation = 1.5707964
+texture = SubResource("GradientTexture1D_nuhbu")
+metadata/_edit_lock_ = true
+
+[node name="Collision" type="StaticBody2D" parent="LevelBounds" unique_id=1159800313]
+position = Vector2(8, 304)
+collision_layer = 5
+collision_mask = 0
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LevelBounds/Collision" unique_id=1618520560]
+shape = SubResource("WorldBoundaryShape2D_u0ya7")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2DEnd" type="CollisionShape2D" parent="LevelBounds/Collision" unique_id=1838762251]
+position = Vector2(631.70544, 7.212616)
+shape = SubResource("WorldBoundaryShape2D_tgcid")
+metadata/_edit_lock_ = true

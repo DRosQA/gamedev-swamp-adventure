@@ -10,7 +10,6 @@ var _progress_array: Array = []
 var _scene_to_load: String
 var _loaded_resource: Resource
 var _load_silently: bool = false
-var _is_loading: bool = false
 
 
 func _ready() -> void:
@@ -30,8 +29,6 @@ func _process(_delta: float) -> void:
 			set_process(false)
 		ResourceLoader.THREAD_LOAD_LOADED:
 			_loaded_resource = ResourceLoader.load_threaded_get(_scene_to_load)
-			_is_loading = false
-			print("loading finished")
 			if not _load_silently:
 				change_scene_to_loaded()
 			scene_loaded.emit()
@@ -54,7 +51,6 @@ func load_scene(scene_to_load: String, load_silently: bool = false) -> void:
 			get_tree().quit()
 		if not _load_silently:
 			_change_scene_to_loading_screen()
-		_is_loading = true
 		set_process(true)
 		return
 	push_error("Scene path is empty")

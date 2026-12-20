@@ -7,6 +7,7 @@ enum Animations {
 	JUMP,
 	JUMP_END,
 	CROAK,
+	LOOK_DOWN,
 }
 
 @export var sprite: AnimatedSprite2D
@@ -28,34 +29,33 @@ func _ready() -> void:
 		## silhouette.material = ShaderMaterial.new()
 		## silhouette.material.shader = silhouette_shader
 		#apply_silhouette = true
-	set_animation(Animations.IDLE)
+	sprite.animation = Animations.keys()[Animations.LOOK_DOWN]
 
 
-func _manage_animations(	velocity: Vector2, is_airborne: bool) -> void:
+func _get_animation(velocity: Vector2, has_jumped: bool) -> Animations:
+	if has_jumped:
+		sprite.frame = 0
+		return Animations.JUMP
+	if abs(velocity.y) == 0 and abs(velocity.x) > 100:
+		return Animations.RUN
+	if abs(velocity.y) == 0 and velocity.x != 0.0:
+		return Animations.WALK
+	return Animations.IDLE
+
+
+func handle_animations(
+	velocity: Vector2,
+	has_jumped: bool
+) -> void:
 	## flip the sprite according to x velocity IF the velocity is not 0
 	## at 0, leave flip as it is, i.e. the last direction the sprite was facing
-	#if apply_silhouette: silhouette.flip_h = sprite.flip_h
-	if is_airborne:
-		set_animation(Animations.JUMP)
-		return
-	if abs(velocity.x) > 100:
-		set_animation(Animations.RUN)
-		return
-	if velocity.x != 0.0:
-		set_animation(Animations.WALK)
-		return
-	set_animation(Animations.IDLE)
-
-
-func animate_sprite(velocity: Vector2, is_airborne: bool) -> void:
 	sprite.flip_h = sprite.flip_h if velocity.x == 0 else velocity.x < 0
-	_manage_animations(velocity, is_airborne)
-	sprite.play()
+	var target_animation = _get_animation(velocity, has_jumped)
+	animate_sprite(target_animation)
 
 
-func set_animation(target_animation: Animations) -> void:
-	if sprite.animation != Animations.keys()[target_animation]:
-		if sprite.is_playing() and target_animation == Animations.IDLE:
-				await sprite.animation_finished
-		sprite.play(Animations.keys()[target_animation])
-		#if apply_silhouette: silhouette.play(Animations.keys()[target_animation])
+func animate_sprite(target_animation: Animations, force_idle: bool = false) -> void:
+	if target_animation == Animations.IDLE and not force_idle:
+		await sprite.animation_finished
+	sprite.play(Animations.keys()[target_animation])
+	#if apply_silhouette: silhouette.play(Animations.keys()[target_animation])

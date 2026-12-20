@@ -1,3 +1,125 @@
 [gd_scene format=3 uid="uid://cejwph86rds0l"]
 
+[ext_resource type="Script" uid="uid://dswe55mfapawi" path="res://ui/pause_menu_component.gd" id="1_0bnjv"]
+[ext_resource type="Theme" uid="uid://va163udheh38" path="res://assets/styles/main_theme.tres" id="1_1s0x2"]
+
 [node name="PauseMenuComponent" type="Node" unique_id=8626476]
+script = ExtResource("1_0bnjv")
+
+[node name="Overlay" type="PanelContainer" parent="." unique_id=1775065966]
+unique_name_in_owner = true
+offset_right = 640.0
+offset_bottom = 360.0
+theme = ExtResource("1_1s0x2")
+theme_type_variation = &"Overlay"
+
+[node name="MarginContainer" type="MarginContainer" parent="Overlay" unique_id=237122455]
+layout_mode = 2
+theme_override_constants/margin_right = 400
+
+[node name="InfoContainer" type="PanelContainer" parent="Overlay/MarginContainer" unique_id=8295621]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("1_1s0x2")
+theme_type_variation = &"SolidPanel"
+
+[node name="MarginContainer" type="MarginContainer" parent="Overlay/MarginContainer/InfoContainer" unique_id=1819527683]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Overlay/MarginContainer/InfoContainer/MarginContainer" unique_id=177449571]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Label" type="Label" parent="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer" unique_id=1268105827]
+layout_mode = 2
+theme = ExtResource("1_1s0x2")
+text = "game paused"
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer" unique_id=403064302]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer3" unique_id=2061954004]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer3/HBoxContainer" unique_id=915265]
+layout_mode = 2
+theme = ExtResource("1_1s0x2")
+theme_type_variation = &"LabelSmall"
+text = "level:"
+
+[node name="Level" type="Label" parent="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer3/HBoxContainer" unique_id=1137646027]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("1_1s0x2")
+theme_type_variation = &"LabelSmall"
+text = "[level name]"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer3" unique_id=1207315780]
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer3/HBoxContainer3" unique_id=1577343697]
+layout_mode = 2
+theme = ExtResource("1_1s0x2")
+theme_type_variation = &"LabelSmall"
+text = "score:"
+
+[node name="Score" type="Label" parent="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer3/HBoxContainer3" unique_id=1927884705]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("1_1s0x2")
+theme_type_variation = &"LabelSmall"
+text = "[score]"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer3" unique_id=2098288553]
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer3/HBoxContainer2" unique_id=1341993536]
+layout_mode = 2
+theme = ExtResource("1_1s0x2")
+theme_type_variation = &"LabelSmall"
+text = "time:"
+
+[node name="Time" type="Label" parent="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer3/HBoxContainer2" unique_id=324581373]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("1_1s0x2")
+theme_type_variation = &"LabelSmall"
+text = "[time]"
+
+[node name="AuthorName" type="HBoxContainer" parent="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer3" unique_id=984285947]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer3/AuthorName" unique_id=2050125180]
+layout_mode = 2
+theme = ExtResource("1_1s0x2")
+theme_type_variation = &"LabelSmall"
+text = "level designer:"
+
+[node name="Author" type="Label" parent="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer3/AuthorName" unique_id=856567693]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("1_1s0x2")
+theme_type_variation = &"LabelSmall"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer" unique_id=2054872118]
+layout_mode = 2
+
+[node name="Resume" type="Button" parent="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer2" unique_id=712979229]
+layout_mode = 2
+theme = ExtResource("1_1s0x2")
+text = "resume"
+
+[node name="MainMenu" type="Button" parent="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer2" unique_id=1970668670]
+layout_mode = 2
+theme = ExtResource("1_1s0x2")
+text = "main menu"
+
+[node name="Quit" type="Button" parent="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer2" unique_id=1168944975]
+layout_mode = 2
+theme = ExtResource("1_1s0x2")
+text = "quit"
+
+[connection signal="pressed" from="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer2/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer2/MainMenu" to="." method="_on_main_menu_pressed"]
+[connection signal="pressed" from="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer2/Quit" to="." method="_on_quit_pressed"]

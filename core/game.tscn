@@ -3,18 +3,22 @@
 [ext_resource type="Script" uid="uid://ddvygidux5lbv" path="res://core/game.gd" id="1_cjuek"]
 [ext_resource type="Script" uid="uid://1gn1gs4r6bpy" path="res://core/ui_manager.gd" id="2_5sg27"]
 [ext_resource type="Script" uid="uid://c6lxaw4d1m4cu" path="res://core/level_manager.gd" id="3_8xnxh"]
+[ext_resource type="PackedScene" uid="uid://cejwph86rds0l" path="res://ui/pause_menu_component.tscn" id="3_a04qp"]
+[ext_resource type="PackedScene" uid="uid://c3wfby2gukv87" path="res://ui/level_ui.tscn" id="4_cjuek"]
+[ext_resource type="PackedScene" uid="uid://diu4m4xbplxs" path="res://entities/player/player.tscn" id="5_sjcnv"]
 
 [node name="GameMain" type="Node" unique_id=1188978762]
+process_mode = 3
 script = ExtResource("1_cjuek")
 
-[node name="UILayer" type="CanvasLayer" parent="." unique_id=1336387845]
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=21928292]
 unique_name_in_owner = true
-layer = 10
-follow_viewport_enabled = true
+process_mode = 3
 script = ExtResource("2_5sg27")
+pause_menu_packed = ExtResource("3_a04qp")
+level_ui_packed = ExtResource("4_cjuek")
 
-[node name="GameLayer" type="Node" parent="." unique_id=1975381868]
-
-[node name="LevelManager" type="Node" parent="GameLayer" unique_id=348520172]
+[node name="LevelManager" type="Node" parent="." unique_id=348520172]
 unique_name_in_owner = true
 script = ExtResource("3_8xnxh")
+player_packed = ExtResource("5_sjcnv")

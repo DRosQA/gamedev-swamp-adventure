@@ -126,6 +126,7 @@ uppercase = true
 
 [node name="Menu" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=841496960]
 unique_name_in_owner = true
+process_mode = 3
 layout_mode = 2
 size_flags_vertical = 8
 
@@ -167,6 +168,7 @@ text = "QUIT"
 
 [node name="CreditsOverlay" type="PanelContainer" parent="." unique_id=434422712]
 unique_name_in_owner = true
+visible = false
 layout_mode = 0
 offset_right = 640.0
 offset_bottom = 360.0

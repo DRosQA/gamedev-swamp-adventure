@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://c18kjjkqe5u73" path="res://assets/sprites/frog/froglet_frog_green_sheet_jump.png" id="4_26q78"]
 [ext_resource type="Texture2D" uid="uid://ugdfmkmhflay" path="res://assets/sprites/frog/froglet_frog_green_sheet_run.png" id="5_a1qjk"]
 [ext_resource type="Texture2D" uid="uid://fq1y3355u2ki" path="res://assets/sprites/frog/froglet_frog_green_sheet_walk.png" id="5_bectd"]
+[ext_resource type="Texture2D" uid="uid://dlrsefj8tlxcc" path="res://assets/sprites/frog/froglet_frog_green_sheet_duck.png" id="5_j3ovn"]
 [ext_resource type="PackedScene" uid="uid://cd1v8efjoyspw" path="res://core/components/gravity_component.tscn" id="6_qiwj3"]
 [ext_resource type="PackedScene" uid="uid://y8d00wah0dfy" path="res://core/components/jump_component.tscn" id="7_26q78"]
 [ext_resource type="PackedScene" uid="uid://y7qmvhvgkg3v" path="res://core/components/input_component.tscn" id="8_26q78"]
@@ -116,6 +117,22 @@ region = Rect2(144, 0, 16, 16)
 [sub_resource type="AtlasTexture" id="AtlasTexture_a1qjk"]
 atlas = ExtResource("4_26q78")
 region = Rect2(160, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_221hk"]
+atlas = ExtResource("5_j3ovn")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ghoj8"]
+atlas = ExtResource("5_j3ovn")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t1t22"]
+atlas = ExtResource("5_j3ovn")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_50fht"]
+atlas = ExtResource("5_j3ovn")
+region = Rect2(48, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3wlsy"]
 atlas = ExtResource("5_a1qjk")
@@ -234,7 +251,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_evlff")
 }],
-"loop": 0,
+"loop": 1,
 "name": &"IDLE",
 "speed": 5.0
 }, {
@@ -251,7 +268,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_yqrof")
 }],
-"loop": 0,
+"loop": 2,
 "name": &"JUMP",
 "speed": 5.0
 }, {
@@ -267,6 +284,23 @@ animations = [{
 }],
 "loop": 0,
 "name": &"JUMP_END",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_221hk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ghoj8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t1t22")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_50fht")
+}],
+"loop": 2,
+"name": &"LOOK_DOWN",
 "speed": 5.0
 }, {
 "frames": [{
@@ -319,11 +353,11 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_u0ya7"]
-radius = 5.0
-height = 14.0
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_a1qjk"]
+radius = 4.0
+height = 11.0
 
-[node name="Player" type="Node2D" unique_id=1581074682 node_paths=PackedStringArray("JUMP_COMPONENT", "GRAVITY_COMPONENT", "MOVEMENT_COMPONENT", "INPUT_COMPONENT", "ANIMATION_COMPONENT", "CHARACTER_BODY", "SPRITE")]
+[node name="Player" type="Node2D" unique_id=1581074682 node_paths=PackedStringArray("JUMP_COMPONENT", "GRAVITY_COMPONENT", "MOVEMENT_COMPONENT", "INPUT_COMPONENT", "ANIMATION_COMPONENT", "CHARACTER_BODY", "SPRITE") groups=["players"]]
 z_as_relative = false
 script = ExtResource("1_bectd")
 JUMP_COMPONENT = NodePath("JumpComponent")
@@ -335,7 +369,7 @@ CHARACTER_BODY = NodePath("CharacterBody2D")
 SPRITE = NodePath("CharacterBody2D/AnimatedSprite2D")
 metadata/_edit_group_ = true
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=21046742 groups=["Players"]]
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=21046742 groups=["players"]]
 light_mask = 2
 visibility_layer = 2
 z_as_relative = false
@@ -344,18 +378,18 @@ collision_mask = 13
 
 [node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=2139085309]
 unique_name_in_owner = true
-position = Vector2(0, -32)
 zoom = Vector2(1.5, 1.5)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=1819589475]
 sprite_frames = SubResource("SpriteFrames_u0ya7")
-animation = &"RUN"
+animation = &"JUMP"
+autoplay = "IDLE"
 metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=2004045803]
-position = Vector2(0, 3)
+position = Vector2(0, 4)
 rotation = 1.5707964
-shape = SubResource("CapsuleShape2D_u0ya7")
+shape = SubResource("CapsuleShape2D_a1qjk")
 
 [node name="GravityComponent" parent="." unique_id=601953363 instance=ExtResource("6_qiwj3")]
 
