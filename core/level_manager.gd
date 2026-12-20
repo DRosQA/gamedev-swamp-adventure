@@ -10,6 +10,7 @@ const LEVELS_UIDS: Dictionary = {
 @export var player_packed: PackedScene
 
 var _player: Node
+var current_level_packed: PackedScene
 var current_level: Node
 var current_level_name: String
 var current_level_author: String
@@ -28,15 +29,21 @@ func _process(delta: float) -> void:
 		current_time += delta
 
 
-func init_level(level_to_load: int) -> void:
+func load_level(level_to_load: int) -> void:
 	SceneLoader.load_scene(LEVELS_UIDS[level_to_load], true)
 	await SceneLoader.scene_loaded
-	current_level = SceneLoader.get_loaded_resource().instantiate()
-	add_child(current_level)
-	_add_player_to_level()
+	current_level_packed = SceneLoader.get_loaded_resource()
+	current_level = _init_level()
 	_set_level_author()
 	_set_level_name(level_to_load)
 	level_initialized.emit()
+
+
+func _init_level() -> Node:
+	var level = current_level_packed.instantiate()
+	add_child(level)
+	_add_player_to_level(level)
+	return level
 
 
 func end_level() -> void:
@@ -49,18 +56,24 @@ func _on_item_collected() -> void:
 	current_score += 1
 
 
-func _add_player_to_level() -> void:
-	current_level.add_child(_player)
-	_player.position = current_level.player_spawn.position
-	_player.set_camera_limits(current_level.get_level_bounds())
+func _add_player_to_level(level: Node) -> void:
+	level.add_child(_player)
+	_player.position = level.player_spawn.position
+	_player.set_camera_limits(level.get_level_bounds())
 
 
 func toggle_pause_current_level(pause: bool) -> void:
 	get_tree().paused = pause
 
 
+func reload_current_level() -> void:
+	var reloaded = _init_level()
+	current_level.queue_free()
+	current_level = reloaded
+
+
 func _set_level_name(loaded_level: int) -> void:
-	if current_level.level_name == null:
+	if current_level.level_name == "":
 		current_level_name = current_level.level_name
 		return
 	current_level_name = str(loaded_level)

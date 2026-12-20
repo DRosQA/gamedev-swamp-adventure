@@ -96,25 +96,27 @@ func _check_if_airborne() -> bool:
 
 
 func _handle_croaking(want_to_croak: bool) -> void:
-	if want_to_croak and not _is_airborne:
+	if _is_airborne or CAMERA.offset.y != 0:
+		return
+	if want_to_croak:
 		_can_move = false
 		CHARACTER_BODY.velocity.x = 0.0
 		AudioManager.play_sound(croak_sfx_uid)
 		ANIMATION_COMPONENT.animate_sprite(ANIMATION_COMPONENT.Animations.CROAK)
 		await SPRITE.animation_finished
+		EventsBus.player_croaked.emit()
 		_can_move = true
 
 
 func _handle_looking_down(is_looking_down: bool, straighten_up: bool) -> void:
-	if is_looking_down and not _is_airborne:
-		ANIMATION_COMPONENT.animate_sprite(ANIMATION_COMPONENT.Animations.LOOK_DOWN)
+	if _is_airborne:
+		return
+	var target_offset = 0
 	if straighten_up:
 		ANIMATION_COMPONENT.animate_sprite(ANIMATION_COMPONENT.Animations.IDLE, true)
-	_handle_camera_movement(is_looking_down)
-
-
-func _handle_camera_movement(looking_down: bool) -> void:
-	if looking_down and not _is_airborne:
-		CAMERA.offset.y = move_toward(CAMERA.offset.y, _max_camera_offset_y, _camera_movement_speed)
-		return
-	CAMERA.offset.y = move_toward(CAMERA.offset.y, 0, _camera_movement_speed)
+		_can_move = true
+	if is_looking_down:
+		_can_move = false
+		target_offset = _max_camera_offset_y
+		ANIMATION_COMPONENT.animate_sprite(ANIMATION_COMPONENT.Animations.LOOK_DOWN)
+	CAMERA.offset.y = move_toward(CAMERA.offset.y, target_offset, _camera_movement_speed)

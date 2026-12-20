@@ -110,6 +110,10 @@ layout_mode = 2
 theme = ExtResource("1_1s0x2")
 text = "resume"
 
+[node name="Restart" type="Button" parent="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer2" unique_id=1712434432]
+layout_mode = 2
+text = "restart"
+
 [node name="MainMenu" type="Button" parent="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer2" unique_id=1970668670]
 layout_mode = 2
 theme = ExtResource("1_1s0x2")
@@ -121,5 +125,6 @@ theme = ExtResource("1_1s0x2")
 text = "quit"
 
 [connection signal="pressed" from="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer2/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer2/Restart" to="." method="_on_restart_pressed"]
 [connection signal="pressed" from="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer2/MainMenu" to="." method="_on_main_menu_pressed"]
 [connection signal="pressed" from="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer2/Quit" to="." method="_on_quit_pressed"]

@@ -29,3 +29,7 @@ func _on_quit_pressed() -> void:
 
 func _on_main_menu_pressed() -> void:
 	main_menu_pressed.emit()
+
+
+func _on_restart_pressed() -> void:
+	EventsBus.level_restarted.emit()
