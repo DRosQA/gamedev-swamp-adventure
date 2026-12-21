@@ -7,7 +7,7 @@ class_name GameManager extends Node
 func _ready() -> void:
 	_connect_component_signals()
 	#launch_level(0)
-	launch_level(1)
+	await launch_level(1)
 
 
 func _process(_delta: float) -> void:
@@ -17,7 +17,7 @@ func _process(_delta: float) -> void:
 
 func launch_level(level_id: int = 1) -> void:
 	_level_manager.load_level(level_id)
-	await _level_manager.level_initialized
+	await _level_manager.level_loaded
 	_ui_manager.update_level_data(
 		_level_manager.current_level_author,
 		_level_manager.current_level_name

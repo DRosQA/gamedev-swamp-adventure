@@ -8,7 +8,6 @@ script/source = "extends CanvasLayer
 @onready var progress_circle: TextureProgressBar = %Circle
 @onready var player: AnimationPlayer = $AnimationPlayer
 
-
 func _process(_delta: float) -> void:
 	_loading_started()
 	var new_progress = SceneLoader.get_progress()

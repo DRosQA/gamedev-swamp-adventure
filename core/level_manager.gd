@@ -1,6 +1,6 @@
 extends Node
 
-signal level_initialized
+signal level_loaded
 
 const LEVELS_UIDS: Dictionary = {
 	0: "uid://cuc8bmtorro5r",
@@ -48,7 +48,7 @@ func load_level(level_to_load: int) -> void:
 	if level_to_load != -1:
 		_set_level_author()
 		_set_level_name(level_to_load)
-	level_initialized.emit()
+	level_loaded.emit()
 
 
 func _init_level() -> Node:
