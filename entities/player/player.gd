@@ -55,7 +55,8 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	_handle_croaking(INPUT_COMPONENT.get_interaction_input())
+	if _can_move:
+		_handle_croaking(INPUT_COMPONENT.get_interaction_input())
 	_handle_looking_down(
 		INPUT_COMPONENT.get_down_input_hold(),
 		INPUT_COMPONENT.get_down_input_release(),
@@ -70,14 +71,14 @@ func _physics_process(delta: float) -> void:
 	_is_airborne = _check_if_airborne()
 	JUMP_COMPONENT.handle_landing(_is_airborne)
 	GRAVITY_COMPONENT.handle_gravity(CHARACTER_BODY, delta)
-	MOVEMENT_COMPONENT.handle_movement(
+	if _can_move:
+		MOVEMENT_COMPONENT.handle_movement(
 		CHARACTER_BODY,
-		_can_move,
 		INPUT_COMPONENT.input_horizontal_direction,
 		_is_airborne,
 		INPUT_COMPONENT.get_sprint_input()
 	)
-	JUMP_COMPONENT.handle_jump(CHARACTER_BODY, _is_airborne, INPUT_COMPONENT.get_jump_input())
+		JUMP_COMPONENT.handle_jump(CHARACTER_BODY, _is_airborne, INPUT_COMPONENT.get_jump_input())
 	CHARACTER_BODY.move_and_slide()
 
 

@@ -1,7 +1,8 @@
 extends Node
 
 signal resume_pressed
-signal main_menu_pressed
+
+const main_menu_uid: String = "uid://dqbue8swtynn7"
 
 @onready var author: Node = %Author
 @onready var level_name: Node = %Level
@@ -17,7 +18,7 @@ func _enter_tree() -> void:
 
 func _exit_tree() -> void:
 	Animate.fade_out(%Overlay)
-	await Animate.fade_to_right(%InfoContainer)
+	await Animate.fade_to_left(%InfoContainer)
 
 
 func _on_resume_pressed() -> void:
@@ -29,7 +30,7 @@ func _on_quit_pressed() -> void:
 
 
 func _on_main_menu_pressed() -> void:
-	main_menu_pressed.emit()
+	SceneLoader.load_scene(main_menu_uid)
 
 
 func _on_restart_pressed() -> void:

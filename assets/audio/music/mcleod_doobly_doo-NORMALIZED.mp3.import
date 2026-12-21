@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/mcleod_doobly_doo-NORMALIZED.mp3-8f16378e4758
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

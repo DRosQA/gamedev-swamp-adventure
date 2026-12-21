@@ -5,12 +5,6 @@
 [ext_resource type="Texture2D" uid="uid://b8wqd51rh4wri" path="res://assets/ui/clock-regular.png" id="3_2hiu4"]
 [ext_resource type="Texture2D" uid="uid://gjraweifkyko" path="res://assets/sprites/collectibles/fruit.png" id="3_j7o0b"]
 
-[sub_resource type="InputEventKey" id="InputEventKey_j7o0b"]
-keycode = 4194305
-
-[sub_resource type="Shortcut" id="Shortcut_j7o0b"]
-events = [SubResource("InputEventKey_j7o0b")]
-
 [node name="PauseMenuComponent" type="Node" unique_id=8626476]
 script = ExtResource("1_0bnjv")
 
@@ -138,7 +132,8 @@ layout_mode = 2
 layout_mode = 2
 theme = ExtResource("1_1s0x2")
 theme_type_variation = &"ButtonSmall"
-shortcut = SubResource("Shortcut_j7o0b")
+shortcut_feedback = false
+shortcut_in_tooltip = false
 text = "resume"
 
 [node name="Restart" type="Button" parent="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer2" unique_id=1712434432]

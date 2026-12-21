@@ -5,7 +5,6 @@ signal game_paused(paused: bool)
 @export var pause_menu_packed: PackedScene
 @export var level_ui_packed: PackedScene
 
-var main_menu_uid: String = "uid://dqbue8swtynn7"
 var _pause_menu: Node
 var _level_ui: Node
 var _current_level_author: String
@@ -61,6 +60,8 @@ func _handle_pausing() -> void:
 		if not _pause_menu.is_inside_tree():
 			_pause_game()
 			_update_pause_menu()
+			return
+		resume_game()
 
 
 func _update_pause_menu() -> void:
@@ -71,10 +72,6 @@ func _update_pause_menu() -> void:
 	_pause_menu.score.text = str(_current_level_score)
 
 
-func _on_main_menu_button_pressed() -> void:
-	SceneLoader.load_scene(main_menu_uid)
-
-
 func _pause_game() -> void:
 	game_paused.emit(true)
 	self.add_child(_pause_menu)
@@ -82,15 +79,10 @@ func _pause_game() -> void:
 
 func resume_game() -> void:
 	game_paused.emit(false)
-	_pause_menu._exit_tree()
-	self.remove_child(_pause_menu)
-	#self.call_deferred("remove_child", _pause_menu)
-
-
-func _quit_to_main() -> void:
-	SceneLoader.load_scene(main_menu_uid)
+	await _pause_menu._exit_tree()
+	#self.remove_child(_pause_menu)
+	self.call_deferred("remove_child", _pause_menu)
 
 
 func _connect_component_singals() -> void:
 	_pause_menu.resume_pressed.connect(resume_game)
-	_pause_menu.main_menu_pressed.connect(_quit_to_main)
