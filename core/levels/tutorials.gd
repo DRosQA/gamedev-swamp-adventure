@@ -7,20 +7,19 @@ var _tutorials_on_screen: Dictionary[Node, bool]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	_tutorials = %Tutorials.get_children()
-	if not show_tutorials:
-		_hide_all_tutorials()
-		return
-	_add_vis_check_for_tutorials()
+	_tutorials = self.get_children()
+	_toggle_tutorials_visibility(show_tutorials)
+	if show_tutorials:
+		_add_vis_check_for_tutorials()
 
 
 func _process(_delta: float) -> void:
 	_hide_completed_tutorials()
 
 
-func _hide_all_tutorials() -> void:
+func _toggle_tutorials_visibility(display: bool) -> void:
 	for prompt in _tutorials:
-		prompt.visible = false
+		prompt.visible = display
 
 
 func _add_vis_check_for_tutorials() -> void:

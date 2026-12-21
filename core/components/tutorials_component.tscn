@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://cp0aarrtpn4a2"]
+
+[ext_resource type="Script" uid="uid://cas3vwmitkxr4" path="res://core/levels/tutorials.gd" id="1_e1k4r"]
+[ext_resource type="Script" uid="uid://bxiw0g64w4qds" path="res://addons/controller_icons/objects/ControllerIconTexture.gd" id="2_1ukhf"]
+
+[sub_resource type="Texture2D" id="Texture2D_36boo"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("2_1ukhf")
+path = "croak"
+metadata/_custom_type_script = "uid://bxiw0g64w4qds"
+
+[sub_resource type="Texture2D" id="Texture2D_tpitt"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("2_1ukhf")
+path = "ui_down"
+metadata/_custom_type_script = "uid://bxiw0g64w4qds"
+
+[sub_resource type="Texture2D" id="Texture2D_55ivs"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("2_1ukhf")
+path = "ui_right"
+metadata/_custom_type_script = "uid://bxiw0g64w4qds"
+
+[sub_resource type="Texture2D" id="Texture2D_ajyw2"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("2_1ukhf")
+path = "ui_up"
+metadata/_custom_type_script = "uid://bxiw0g64w4qds"
+
+[sub_resource type="Texture2D" id="Texture2D_j3pel"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("2_1ukhf")
+path = "ui_left"
+metadata/_custom_type_script = "uid://bxiw0g64w4qds"
+
+[node name="TutorialsComponent" type="Node" unique_id=251951248]
+script = ExtResource("1_e1k4r")
+
+[node name="Croak" type="TextureRect" parent="." unique_id=1186504979]
+custom_maximum_size = Vector2(20, 20)
+offset_left = 472.0
+offset_top = 104.0
+offset_right = 492.0
+offset_bottom = 124.0
+texture = SubResource("Texture2D_36boo")
+
+[node name="LookDown" type="TextureRect" parent="." unique_id=1039192150]
+custom_maximum_size = Vector2(20, 20)
+offset_left = 496.0
+offset_top = 104.0
+offset_right = 516.0
+offset_bottom = 124.0
+texture = SubResource("Texture2D_tpitt")
+
+[node name="MoveRight" type="TextureRect" parent="." unique_id=2052654460]
+custom_maximum_size = Vector2(20, 20)
+offset_left = 124.0
+offset_top = 281.0
+offset_right = 144.0
+offset_bottom = 301.0
+texture = SubResource("Texture2D_55ivs")
+
+[node name="Jump" type="TextureRect" parent="." unique_id=1524291458]
+custom_maximum_size = Vector2(20, 20)
+offset_left = 352.0
+offset_top = 264.0
+offset_right = 372.0
+offset_bottom = 284.0
+texture = SubResource("Texture2D_ajyw2")
+
+[node name="MoveLeft" type="TextureRect" parent="." unique_id=243697463]
+custom_maximum_size = Vector2(20, 20)
+offset_left = 104.0
+offset_top = 281.0
+offset_right = 124.0
+offset_bottom = 301.0
+texture = SubResource("Texture2D_j3pel")

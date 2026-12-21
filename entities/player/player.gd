@@ -19,7 +19,7 @@ const _jump_sounds: Array[String] = [
 	"uid://dg1f68x3s686e",
 	"uid://d34p72uft1wh4",
 	]
-const croak_sfx_uid: String = "uid://dhgywv4kdhkpd"
+const croak_sfx_uid: String = "uid://8lq58mwfijsw"
 const death_sfx_uid: String = "uid://jsdr6cdgcw3u"
 
 @export_category("Components")

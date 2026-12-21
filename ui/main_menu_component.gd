@@ -1,7 +1,8 @@
 class_name MainMenuComponent
 extends Control
 
-const menu_music_uid: String = "uid://c1tmq0djx5mlx"
+const menu_music_uid: String = "uid://b2au7umkmtcu8"
+const game_scene_UID: String = "uid://d0syuhjbojpi4"
 
 @export_group("Credits")
 @export_file var dev_credits
@@ -10,7 +11,6 @@ const menu_music_uid: String = "uid://c1tmq0djx5mlx"
 @export_file var art_credits
 @export_file var ui_credits
 
-var game_scene_UID: String = "uid://d0syuhjbojpi4"
 var game_name: String = ProjectSettings.get_setting("application/config/name")
 
 @onready var credits: Node = %CreditsOverlay

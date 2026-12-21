@@ -1,6 +1,6 @@
 extends Node
 
-const level_music_uid: String = "uid://kyvwrn2x11j8"
+const level_music_uid: String = "uid://b3jk32t1a73nj"
 const level_ambiance_uid: String = "uid://8xfvvdn27dp5"
 
 @export var designer_name: String
