@@ -79,6 +79,8 @@ func _pause_game() -> void:
 
 func resume_game() -> void:
 	game_paused.emit(false)
+	# must be awaited or else the tweens don't finish playing
+	@warning_ignore("redundant_await")
 	await _pause_menu._exit_tree()
 	#self.remove_child(_pause_menu)
 	self.call_deferred("remove_child", _pause_menu)

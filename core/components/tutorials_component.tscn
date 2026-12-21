@@ -41,7 +41,7 @@ metadata/_custom_type_script = "uid://bxiw0g64w4qds"
 [node name="TutorialsComponent" type="Node" unique_id=251951248]
 script = ExtResource("1_e1k4r")
 
-[node name="Croak" type="TextureRect" parent="." unique_id=1186504979]
+[node name="Croak" type="TextureRect" parent="." unique_id=1186504979 groups=["tutorial_prompts"]]
 custom_maximum_size = Vector2(20, 20)
 offset_left = 472.0
 offset_top = 104.0
@@ -49,7 +49,7 @@ offset_right = 492.0
 offset_bottom = 124.0
 texture = SubResource("Texture2D_36boo")
 
-[node name="LookDown" type="TextureRect" parent="." unique_id=1039192150]
+[node name="LookDown" type="TextureRect" parent="." unique_id=1039192150 groups=["tutorial_prompts"]]
 custom_maximum_size = Vector2(20, 20)
 offset_left = 496.0
 offset_top = 104.0
@@ -57,7 +57,7 @@ offset_right = 516.0
 offset_bottom = 124.0
 texture = SubResource("Texture2D_tpitt")
 
-[node name="MoveRight" type="TextureRect" parent="." unique_id=2052654460]
+[node name="MoveRight" type="TextureRect" parent="." unique_id=2052654460 groups=["tutorial_prompts"]]
 custom_maximum_size = Vector2(20, 20)
 offset_left = 124.0
 offset_top = 281.0
@@ -65,7 +65,7 @@ offset_right = 144.0
 offset_bottom = 301.0
 texture = SubResource("Texture2D_55ivs")
 
-[node name="Jump" type="TextureRect" parent="." unique_id=1524291458]
+[node name="Jump" type="TextureRect" parent="." unique_id=1524291458 groups=["tutorial_prompts"]]
 custom_maximum_size = Vector2(20, 20)
 offset_left = 352.0
 offset_top = 264.0
@@ -73,7 +73,7 @@ offset_right = 372.0
 offset_bottom = 284.0
 texture = SubResource("Texture2D_ajyw2")
 
-[node name="MoveLeft" type="TextureRect" parent="." unique_id=243697463]
+[node name="MoveLeft" type="TextureRect" parent="." unique_id=243697463 groups=["tutorial_prompts"]]
 custom_maximum_size = Vector2(20, 20)
 offset_left = 104.0
 offset_top = 281.0

@@ -8,14 +8,12 @@ const level_ambiance_uid: String = "uid://8xfvvdn27dp5"
 @export var collectible: PackedScene
 
 var _player: Node
-var _collectible_markers: Array[Node]
 
 
-func _enter_tree() -> void:
+func _ready() -> void:
 	AudioManager.play_ambiance(level_ambiance_uid)
 	AudioManager.play_music(level_music_uid)
-	_collectible_markers = %Markers.get_children()
-	_add_vis_check_for_collectibles()
+	_add_vis_check_for_collectible_markers()
 
 
 func add_player(player: Node) -> void:
@@ -25,18 +23,18 @@ func add_player(player: Node) -> void:
 	_player.set_camera_limits(_get_level_bounds())
 
 
-func _on_collectible_spawn_visible(marker: Node2D) -> void:
+func _on_collectible_marker_visible(marker: Node2D) -> void:
 	var item = collectible.instantiate()
-	%Collectibles.add_child(item)
+	marker.get_parent().add_child(item)
 	item.position = marker.position
 	marker.queue_free()
 
 
-func _add_vis_check_for_collectibles() -> void:
-	for marker in _collectible_markers:
+func _add_vis_check_for_collectible_markers() -> void:
+	for marker in get_tree().get_nodes_in_group("spawn_markers"):
 		var vis_check = VisibleOnScreenNotifier2D.new()
 		marker.add_child(vis_check)
-		vis_check.screen_entered.connect(_on_collectible_spawn_visible.bind(marker))
+		vis_check.screen_entered.connect(_on_collectible_marker_visible.bind(marker))
 
 
 func _get_level_bounds() -> Array[int]:

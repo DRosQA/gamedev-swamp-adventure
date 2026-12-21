@@ -7,7 +7,7 @@ var _tutorials_on_screen: Dictionary[Node, bool]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	_tutorials = self.get_children()
+	_tutorials = get_tree().get_nodes_in_group("tutorial_prompts")
 	_toggle_tutorials_visibility(show_tutorials)
 	if show_tutorials:
 		_add_vis_check_for_tutorials()

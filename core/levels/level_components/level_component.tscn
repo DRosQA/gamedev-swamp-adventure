@@ -350,7 +350,3 @@ shape = SubResource("WorldBoundaryShape2D_tgcid")
 metadata/_edit_lock_ = true
 
 [node name="Collectibles" type="Node" parent="." unique_id=569913624]
-unique_name_in_owner = true
-
-[node name="Markers" type="Node" parent="Collectibles" unique_id=683986567]
-unique_name_in_owner = true

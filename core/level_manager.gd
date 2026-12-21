@@ -48,13 +48,13 @@ func load_level(level_to_load: int) -> void:
 	if level_to_load != -1:
 		_set_level_author()
 		_set_level_name(level_to_load)
+	level_initialized.emit()
 
 
 func _init_level() -> Node:
 	var level = current_level_packed.instantiate()
 	add_child(level)
 	level.add_player(player_packed.instantiate())
-	level_initialized.emit()
 	return level
 
 
@@ -81,7 +81,7 @@ func reload_current_level() -> void:
 
 
 func _set_level_name(loaded_level: int) -> void:
-	if current_level.level_name == "":
+	if current_level.level_name != "":
 		current_level_name = current_level.level_name
 		return
 	current_level_name = str(loaded_level)
