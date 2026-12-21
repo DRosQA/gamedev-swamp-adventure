@@ -29,6 +29,7 @@ var sprites: Array[Texture2D] = [
 	_12,
 	_13,
 ]
+var should_wiggle: bool = false
 
 
 # Called when the node enters the scene tree for the first time.
@@ -42,3 +43,14 @@ func _on_area_2d_body_entered(body: Node) -> void:
 			or body.get_parent() is Player):
 		EventsBus.item_collected.emit()
 		self.queue_free()
+
+
+func _on_collectible_visible() -> void:
+	should_wiggle = true
+	while should_wiggle:
+		await get_tree().create_timer(randf_range(2.0, 5.0)).timeout
+		Animate.wiggle($Control, randi_range(1, 2))
+
+
+func _on_collectible_invisible() -> void:
+	should_wiggle = false

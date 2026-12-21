@@ -1,6 +1,8 @@
 class_name MainMenuComponent
 extends Control
 
+const menu_music_uid: String = "uid://c1tmq0djx5mlx"
+
 @export_group("Credits")
 @export_file var dev_credits
 @export_file var audio_credits
@@ -26,12 +28,15 @@ func _ready() -> void:
 
 func _enter_tree() -> void:
 	get_tree().paused = false
-	AudioManager.play_music(AudioManager.menu_music_uid)
+	AudioManager.play_music(menu_music_uid)
 	Animate.fade_from_down(%Menu, 2.0)
 	Animate.fade_from_up(%TitlePanel, 2.0)
 
 
 func _on_quit_button_pressed() -> void:
+	if credits.visible == true:
+		credits.visible = false
+		return
 	get_tree().quit()
 
 

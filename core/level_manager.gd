@@ -6,6 +6,17 @@ const LEVELS_UIDS: Dictionary = {
 	0: "uid://cuc8bmtorro5r",
 	1: "uid://fpdsorj2260",
 }
+const _item_collection_sounds: Array[String] = [
+"uid://b6joy5ar3fjrr",
+"uid://bd6gsq0208yw",
+"uid://dyjhp7cj7l115",
+"uid://bbu2m1nknlthk",
+"uid://bbiigyjdm7ywa",
+"uid://b8883s165p2j4",
+"uid://b7uic1oxqpgqa",
+"uid://d1pdpjd33efyx",
+"uid://wg7p57o76ec3",
+]
 
 @export var player_packed: PackedScene
 
@@ -19,7 +30,6 @@ var current_time: float
 
 
 func _ready() -> void:
-	_player = player_packed.instantiate()
 	current_time = 0
 	EventsBus.item_collected.connect(_on_item_collected)
 
@@ -34,15 +44,17 @@ func load_level(level_to_load: int) -> void:
 	await SceneLoader.scene_loaded
 	current_level_packed = SceneLoader.get_loaded_resource()
 	current_level = _init_level()
-	_set_level_author()
-	_set_level_name(level_to_load)
-	level_initialized.emit()
+	# -1 for reloads
+	if level_to_load != -1:
+		_set_level_author()
+		_set_level_name(level_to_load)
 
 
 func _init_level() -> Node:
 	var level = current_level_packed.instantiate()
 	add_child(level)
-	_add_player_to_level(level)
+	level.add_player(player_packed.instantiate())
+	level_initialized.emit()
 	return level
 
 
@@ -54,12 +66,7 @@ func end_level() -> void:
 
 func _on_item_collected() -> void:
 	current_score += 1
-
-
-func _add_player_to_level(level: Node) -> void:
-	level.add_child(_player)
-	_player.position = level.player_spawn.position
-	_player.set_camera_limits(level.get_level_bounds())
+	AudioManager.play_sound(_item_collection_sounds.pick_random())
 
 
 func toggle_pause_current_level(pause: bool) -> void:
@@ -67,9 +74,10 @@ func toggle_pause_current_level(pause: bool) -> void:
 
 
 func reload_current_level() -> void:
-	var reloaded = _init_level()
 	current_level.queue_free()
-	current_level = reloaded
+	current_score = 0
+	current_time = 0
+	current_level = _init_level()
 
 
 func _set_level_name(loaded_level: int) -> void:

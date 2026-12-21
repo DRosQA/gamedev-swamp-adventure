@@ -5,7 +5,8 @@ signal main_menu_pressed
 
 @onready var author: Node = %Author
 @onready var level_name: Node = %Level
-@onready var time: Node = %Time
+@onready var minutes: Node = %Minutes
+@onready var seconds: Node = %Seconds
 @onready var score: Node = %Score
 
 
@@ -16,7 +17,7 @@ func _enter_tree() -> void:
 
 func _exit_tree() -> void:
 	Animate.fade_out(%Overlay)
-	Animate.fade_to_right(%InfoContainer)
+	await Animate.fade_to_right(%InfoContainer)
 
 
 func _on_resume_pressed() -> void:

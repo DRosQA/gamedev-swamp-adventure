@@ -1,55 +1,68 @@
 extends Node
 
-@export var menu_music_uid: String = "uid://c1tmq0djx5mlx"
-@export var level_music_uid: String = "uid://kyvwrn2x11j8"
-@export var level_ambiance_uid: String = "uid://c3dbj3efq13ij"
-@export var ui_button_click_uid: String = "uid://chgfl7rl3xflg"
-
 ## must be in autoloads/globals, obviously
 ## heavily based on audio manager singleton by Mark Arneman / bearlikelion
 ## https://gist.github.com/bearlikelion/48a2e8e6fd1cd3d55d1ceaabe4fba1f2
+const sfx_bus = 3
+const sfx_reverb_bus = 4
 
-var num_players: int = 8
-var initial_bus: String = "SFX"
-var available = []  # The available players.
-var queue = []  # The queue of sounds to play.
-var music: AudioStreamPlayer = AudioStreamPlayer.new() # player for BGM
+@export var ui_button_click_uid: String = "uid://chgfl7rl3xflg"
+
+var _max_players: int = 8
+var _initial_bus: String = "SFX"
+var _available = []  # The available players.
+var _queue = []  # The queue of sounds to play.
+var _music: AudioStreamPlayer = AudioStreamPlayer.new() # player for BGM
+var _ambiance: AudioStreamPlayer = AudioStreamPlayer.new() # player for ambiance
+var _pitch_effect
 
 
 func _ready():
-	add_child(music) # add the music player
+	_pitch_effect = AudioServer.get_bus_effect(sfx_bus, 0)
+	add_child(_music) # add the music player
+	add_child(_ambiance)  # add the ambiance player
+	_music.bus = "Music"
 # Create the pool of AudioStreamPlayer nodes.
-	for i: int in num_players:
+	for i: int in _max_players:
 		var player = AudioStreamPlayer.new()
 		add_child(player)
-		available.append(player)
+		_available.append(player)
 		player.finished.connect(_on_stream_finished.bind(player))
-		player.bus = initial_bus
+		player.bus = _initial_bus
 
 
 func _process(_delta):
 	# Play a queued sound if any players are available.
-	if not queue.is_empty() and not available.is_empty():
-		var soundToPlay: Array = queue.pop_front()
-		available[0].stream = load(soundToPlay[0])
-		available[0].bus = soundToPlay[1]
-		available[0].play()
-		available.pop_front()
+	if not _queue.is_empty() and not _available.is_empty():
+		var soundToPlay: Array = _queue.pop_front()
+		_available[0].stream = load(soundToPlay[0])
+		_available[0].bus = soundToPlay[1]
+		# change pitch of sfx slightly for variety
+		_pitch_effect.pitch_scale = randf_range(
+			0.99,
+			1.001,
+		)
+		_available[0].play()
+		_available.pop_front()
 
 
 func _on_stream_finished(player: AudioStreamPlayer) -> void:
 	# When finished playing a stream, make the player available again
-	available.append(player)
+	_available.append(player)
 
 
 func play_sound(sound_file_UID: String, bus_name: String = "SFX") -> void:
-	queue.append([sound_file_UID, bus_name])
+	_queue.append([sound_file_UID, bus_name])
+
+
+func play_ambiance(sound_uid: String) -> void:
+	_ambiance.stream = load(sound_uid)
+	_ambiance.play()
 
 
 func play_music(soundUid: String) -> void:
-	music.bus = "Music"
-	music.stream = load(soundUid)
-	music.play()
+	_music.stream = load(soundUid)
+	_music.play()
 
 
 func ui_button_clicked()-> void:

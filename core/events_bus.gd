@@ -5,6 +5,5 @@ extends Node
 signal button_clicked
 signal item_collected
 signal level_restarted
-signal player_croaked
 signal player_died
 @warning_ignore_restore("unused_signal")

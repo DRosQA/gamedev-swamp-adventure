@@ -30,6 +30,7 @@ func _on_game_paused(should_pause: bool) -> void:
 
 func _on_level_restarted() -> void:
 	_level_manager.reload_current_level()
+	_ui_manager.resume_game()
 
 
 func _connect_component_signals()-> void:

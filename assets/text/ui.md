@@ -2,3 +2,4 @@
 - Universal UI/Menu Soundpack by [Ellr](https://ellr.itch.io/)
 - Audune Prompts by [Audune Games](https://audune.itch.io/)
 - Kyrise's Free 16x16 RPG Icon Pack by [Kyrise](https://kyrise.itch.io)
+- some icons from [FontAwesome](https://fontawesome.com)

@@ -12,7 +12,8 @@ var _current_level_author: String
 var _current_level_name: String
 var _current_level_score: int
 var _current_level_time: float
-var _current_time_str: String
+var _current_time_minutes: int
+var _current_time_seconds: int
 
 
 func _ready() -> void:
@@ -39,17 +40,20 @@ func update_level_score(score: int) -> void:
 
 func update_level_time(time: float) -> void:
 	_current_level_time = time
-	var minutes = floor(_current_level_time / 60)
-	var seconds = floor(_current_level_time - (minutes * 60))
-	_current_time_str = "%s : %s" % [
-		str(minutes).pad_zeros(2).pad_decimals(0),
-		str(seconds).pad_zeros(2).pad_decimals(0),
-	]
+	_current_time_minutes = floor(_current_level_time / 60)
+	_current_time_seconds = floor(_current_level_time - (_current_time_minutes * 60))
 
 
 func _update_level_ui()-> void:
+	if _current_level_score > int(_level_ui.score.text):
+		Animate.wiggle(_level_ui.score, -10)
+		Animate.pulse(_level_ui.score)
+		Animate.wiggle(_level_ui.score_image, 10)
 	_level_ui.score.text = str(_current_level_score)
-	_level_ui.time.text = _current_time_str
+	if _current_time_minutes > int(_level_ui.minutes.text):
+		Animate.pulse(_level_ui.minutes)
+	_level_ui.minutes.text = str(_current_time_minutes).pad_zeros(2)
+	_level_ui.seconds.text = str(_current_time_seconds).pad_zeros(2)
 
 
 func _handle_pausing() -> void:
@@ -57,14 +61,13 @@ func _handle_pausing() -> void:
 		if not _pause_menu.is_inside_tree():
 			_pause_game()
 			_update_pause_menu()
-			return
-		_resume_game()
 
 
 func _update_pause_menu() -> void:
 	_pause_menu.level_name.text = _current_level_name
 	_pause_menu.author.text = _current_level_author
-	_pause_menu.time.text = _current_time_str
+	_pause_menu.minutes.text = str(_current_time_minutes).pad_zeros(2)
+	_pause_menu.seconds.text = str(_current_time_seconds).pad_zeros(2)
 	_pause_menu.score.text = str(_current_level_score)
 
 
@@ -77,9 +80,11 @@ func _pause_game() -> void:
 	self.add_child(_pause_menu)
 
 
-func _resume_game() -> void:
+func resume_game() -> void:
 	game_paused.emit(false)
-	self.call_deferred("remove_child", _pause_menu)
+	_pause_menu._exit_tree()
+	self.remove_child(_pause_menu)
+	#self.call_deferred("remove_child", _pause_menu)
 
 
 func _quit_to_main() -> void:
@@ -87,5 +92,5 @@ func _quit_to_main() -> void:
 
 
 func _connect_component_singals() -> void:
-	_pause_menu.resume_pressed.connect(_resume_game)
+	_pause_menu.resume_pressed.connect(resume_game)
 	_pause_menu.main_menu_pressed.connect(_quit_to_main)

@@ -2,6 +2,14 @@
 
 [ext_resource type="Script" uid="uid://dswe55mfapawi" path="res://ui/pause_menu_component.gd" id="1_0bnjv"]
 [ext_resource type="Theme" uid="uid://va163udheh38" path="res://assets/styles/main_theme.tres" id="1_1s0x2"]
+[ext_resource type="Texture2D" uid="uid://b8wqd51rh4wri" path="res://assets/ui/clock-regular.png" id="3_2hiu4"]
+[ext_resource type="Texture2D" uid="uid://gjraweifkyko" path="res://assets/sprites/collectibles/fruit.png" id="3_j7o0b"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_j7o0b"]
+keycode = 4194305
+
+[sub_resource type="Shortcut" id="Shortcut_j7o0b"]
+events = [SubResource("InputEventKey_j7o0b")]
 
 [node name="PauseMenuComponent" type="Node" unique_id=8626476]
 script = ExtResource("1_0bnjv")
@@ -28,7 +36,7 @@ layout_mode = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Overlay/MarginContainer/InfoContainer/MarginContainer" unique_id=177449571]
 layout_mode = 2
-theme_override_constants/separation = 30
+theme_override_constants/separation = 10
 
 [node name="Label" type="Label" parent="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer" unique_id=1268105827]
 layout_mode = 2
@@ -57,7 +65,14 @@ text = "[level name]"
 [node name="HBoxContainer3" type="HBoxContainer" parent="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer3" unique_id=1207315780]
 layout_mode = 2
 
+[node name="TextureRect" type="TextureRect" parent="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer3/HBoxContainer3" unique_id=1656539683]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+texture = ExtResource("3_j7o0b")
+
 [node name="Label3" type="Label" parent="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer3/HBoxContainer3" unique_id=1577343697]
+visible = false
 layout_mode = 2
 theme = ExtResource("1_1s0x2")
 theme_type_variation = &"LabelSmall"
@@ -70,21 +85,35 @@ theme = ExtResource("1_1s0x2")
 theme_type_variation = &"LabelSmall"
 text = "[score]"
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer3" unique_id=2098288553]
+[node name="HBoxContainer2" type="HBoxContainer" parent="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer3" unique_id=747731530]
 layout_mode = 2
+size_flags_horizontal = 0
 
-[node name="Label3" type="Label" parent="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer3/HBoxContainer2" unique_id=1341993536]
+[node name="TextureRect" type="TextureRect" parent="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer3/HBoxContainer2" unique_id=1075535231]
+self_modulate = Color(1, 0.9647059, 0.78431374, 1)
+custom_maximum_size = Vector2(20, 20)
 layout_mode = 2
-theme = ExtResource("1_1s0x2")
-theme_type_variation = &"LabelSmall"
-text = "time:"
+size_flags_vertical = 4
+texture = ExtResource("3_2hiu4")
 
-[node name="Time" type="Label" parent="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer3/HBoxContainer2" unique_id=324581373]
+[node name="Minutes" type="Label" parent="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer3/HBoxContainer2" unique_id=340154885]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 8
 theme = ExtResource("1_1s0x2")
 theme_type_variation = &"LabelSmall"
-text = "[time]"
+text = "[00]"
+
+[node name="Label" type="Label" parent="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer3/HBoxContainer2" unique_id=1389534651]
+layout_mode = 2
+theme_type_variation = &"LabelSmall"
+text = " : "
+
+[node name="Seconds" type="Label" parent="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer3/HBoxContainer2" unique_id=37248855]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelSmall"
+text = "[00]"
 
 [node name="AuthorName" type="HBoxContainer" parent="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer3" unique_id=984285947]
 unique_name_in_owner = true
@@ -108,20 +137,25 @@ layout_mode = 2
 [node name="Resume" type="Button" parent="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer2" unique_id=712979229]
 layout_mode = 2
 theme = ExtResource("1_1s0x2")
+theme_type_variation = &"ButtonSmall"
+shortcut = SubResource("Shortcut_j7o0b")
 text = "resume"
 
 [node name="Restart" type="Button" parent="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer2" unique_id=1712434432]
 layout_mode = 2
+theme_type_variation = &"ButtonSmall"
 text = "restart"
 
 [node name="MainMenu" type="Button" parent="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer2" unique_id=1970668670]
 layout_mode = 2
 theme = ExtResource("1_1s0x2")
+theme_type_variation = &"ButtonSmall"
 text = "main menu"
 
 [node name="Quit" type="Button" parent="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer2" unique_id=1168944975]
 layout_mode = 2
 theme = ExtResource("1_1s0x2")
+theme_type_variation = &"ButtonSmall"
 text = "quit"
 
 [connection signal="pressed" from="Overlay/MarginContainer/InfoContainer/MarginContainer/VBoxContainer/VBoxContainer2/Resume" to="." method="_on_resume_pressed"]

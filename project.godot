@@ -28,6 +28,7 @@ EventsBus="*uid://btyjjk0a00gm0"
 AudioManager="*uid://dh13wfr0fhht5"
 DebugOverlay="*uid://bwmhixliuiiqq"
 SceneLoader="*uid://bm5omqtoijapl"
+ControllerIcons="*uid://r8g3qrd0wmdy"
 
 [display]
 

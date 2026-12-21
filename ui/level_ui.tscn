@@ -2,7 +2,8 @@
 
 [ext_resource type="Theme" uid="uid://va163udheh38" path="res://assets/styles/main_theme.tres" id="1_pf3gj"]
 [ext_resource type="Script" uid="uid://b3w8mnhsb7rc3" path="res://ui/level_ui.gd" id="1_utfi2"]
-[ext_resource type="Texture2D" uid="uid://cla0u5aklddff" path="res://assets/sprites/collectibles/01.png" id="2_k22hd"]
+[ext_resource type="Texture2D" uid="uid://gjraweifkyko" path="res://assets/sprites/collectibles/fruit.png" id="2_mghd1"]
+[ext_resource type="Texture2D" uid="uid://b8wqd51rh4wri" path="res://assets/ui/clock-regular.png" id="4_mghd1"]
 
 [node name="LevelUI" type="Node" unique_id=1874297538]
 script = ExtResource("1_utfi2")
@@ -21,9 +22,10 @@ layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=116596756]
+[node name="ScoreIcon" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=116596756]
+unique_name_in_owner = true
 layout_mode = 2
-texture = ExtResource("2_k22hd")
+texture = ExtResource("2_mghd1")
 
 [node name="Score" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1675274099]
 unique_name_in_owner = true
@@ -33,10 +35,32 @@ theme = ExtResource("1_pf3gj")
 theme_type_variation = &"LabelSmall"
 text = "[level score]"
 
-[node name="Time" type="Label" parent="PanelContainer/MarginContainer" unique_id=804871433]
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1605942788]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer2" unique_id=1299322544]
+self_modulate = Color(1, 0.9647059, 0.78431374, 1)
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("4_mghd1")
+
+[node name="Minutes" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer2" unique_id=804871433]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 8
 theme = ExtResource("1_pf3gj")
 theme_type_variation = &"LabelSmall"
-text = "[current time]"
+text = "[00]"
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer2" unique_id=847722934]
+layout_mode = 2
+theme_type_variation = &"LabelSmall"
+text = " : "
+
+[node name="Seconds" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer2" unique_id=1843612067]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelSmall"
+text = "[00]"

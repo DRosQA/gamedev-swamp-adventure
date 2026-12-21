@@ -2,21 +2,99 @@
 
 [ext_resource type="PackedScene" uid="uid://c7yhpkxwk16ei" path="res://core/levels/level_components/level_component.tscn" id="1_etnt5"]
 [ext_resource type="PackedScene" uid="uid://ccto66whqn56f" path="res://entities/collectible_component.tscn" id="2_5n7q2"]
+[ext_resource type="Script" uid="uid://cas3vwmitkxr4" path="res://core/levels/tutorials.gd" id="3_36boo"]
+[ext_resource type="Script" uid="uid://bxiw0g64w4qds" path="res://addons/controller_icons/objects/ControllerIconTexture.gd" id="3_crxpn"]
 
-[node name="LevelComponent" unique_id=1669613363 instance=ExtResource("1_etnt5")]
+[sub_resource type="Texture2D" id="Texture2D_36boo"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("3_crxpn")
+path = "croak"
+metadata/_custom_type_script = "uid://bxiw0g64w4qds"
+
+[sub_resource type="Texture2D" id="Texture2D_tpitt"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("3_crxpn")
+path = "ui_down"
+metadata/_custom_type_script = "uid://bxiw0g64w4qds"
+
+[sub_resource type="Texture2D" id="Texture2D_55ivs"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("3_crxpn")
+path = "ui_right"
+metadata/_custom_type_script = "uid://bxiw0g64w4qds"
+
+[sub_resource type="Texture2D" id="Texture2D_ajyw2"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("3_crxpn")
+path = "ui_up"
+metadata/_custom_type_script = "uid://bxiw0g64w4qds"
+
+[sub_resource type="Texture2D" id="Texture2D_j3pel"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("3_crxpn")
+path = "ui_left"
+metadata/_custom_type_script = "uid://bxiw0g64w4qds"
+
+[node name="Level_1" unique_id=1669613363 instance=ExtResource("1_etnt5")]
 collectible = ExtResource("2_5n7q2")
 
 [node name="Ground" parent="." index="7" unique_id=118488795]
 tile_map_data = PackedByteArray("AAAnABUAAQAAAAkAAAAnABQAAQAEAAkAAAAmABUAAQAAAAkAAAAmABQAAQAMAAkAAAAlABQAAQAAAAkABAAkABQAAQANAAkAAAAjABQAAQAEAAkAAAAiABQAAQAQAAkAAAAhABQAAQAPAAkAAAAgABQAAQAOAAkAAAAfABQAAQANAAkAAAAeABQAAQAMAAkAAAAdABQAAQAAAAkAAAAcABQAAQAAAAkAAAAbABQAAQAAAAkAAAAaABQAAQALAAkAAAAZABQAAQAAAAkAAAAYABQAAQAAAAkAAAAXABQAAQAAAAkAAAAWABQAAQAAAAkABAAVABQAAQALAAkAAAAUABQAAQAKAAkAAAATABQAAQAJAAkAAAASABQAAQAIAAkAAAARABQAAQAHAAkAAAAQABQAAQAAAAkAAAAPABQAAQAAAAkAAAAOABQAAQAAAAkAAAANABQAAQAAAAkAAAAMABQAAQADAAkAAAALABQAAQACAAkAAAAKABQAAQABAAkAAAAJABQAAQAAAAkAAAAIABQAAQAAAAkAAAAHABQAAQAAAAkAAAAGABQAAQAAAAkAAAAFABQAAQAAAAkAAAAEABQAAQAAAAkAAAADABQAAQAAAAkAAAACABQAAQAAAAkAAAABABQAAQAAAAkAAAAAABQAAQAQAAkAAAAAABUAAQAAAAkAAAABABUAAQAAAAkAAAACABUAAQAAAAkAAAADABUAAQAAAAkAAAAEABUAAQAEAAoAAAAFABUAAQAFAAoAAAAGABUAAQAAAAkAAAAHABUAAQAAAAkAAAAIABUAAQAAAAkAAAAJABUAAQAAAAkAAAAKABUAAQAAAAkAAAALABUAAQAAAAkAAAAMABUAAQAAAAkAAAANABUAAQACAAoAAAAOABUAAQADAAoAAAAPABUAAQAAAAkAAAAQABUAAQAAAAkAAAARABUAAQAAAAkAAAASABUAAQAAAAkAAAATABUAAQAAAAkAAAAUABUAAQAAAAkAAAAVABUAAQAAAAkAAAAWABUAAQAAAAkAAAAXABUAAQAAAAkAAAAYABUAAQAAAAkAAAAZABUAAQAAAAkAAAAaABUAAQAAAAkAAAAbABUAAQAAAAkAAAAcABUAAQAAAAkAAAAdABUAAQAAAAkAAAAeABUAAQAAAAkAAAAfABUAAQAAAAkAAAAgABUAAQAAAAkAAAAhABUAAQAAAAkAAAAiABUAAQAAAAkAAAAjABUAAQAAAAkAAAAkABUAAQAAAAkAAAAlABUAAQAAAAkAAAD//xUAAQAAAAkAAAD//xQAAQAEAAkAAAD+/xUAAQAAAAkAAAD+/xQAAQAEAAkAAAD9/xUAAQAAAAkAAAD9/xQAAQANAAkAAAAqABUAAQAAAAkAAAAqABQAAQAOAAkAAAApABUAAQAAAAkAAAApABQAAQAAAAkABAAoABUAAQAAAAkAAAAoABQAAQAAAAkABAD8/wAAAQABAAMAAAD8/xQAAQAAAAkAAAD8/xUAAQAAAAkAAAArABUAAQAAAAkAAAArABQAAQAAAAkAAAALABIAAQAAAAkAAAALABEAAQAEAAkABAALABAAAQAAAAkAAQALAA8AAQAAAAoAAQAKABIAAQAAAAkAAAAKABEAAQAAAAkAAAAKABAAAQAAAAkAAAAKAA8AAQAOAAkAAAAJABIAAQAAAAkAAAAJABEAAQAAAAkAAAAJABAAAQADAAoAAAAJAA8AAQAQAAkAAAAIABIAAQAAAAkAAAAIABEAAQAAAAkAAAAIABAAAQACAAoAAAAIAA8AAQAAAAkAAAAHABIAAQAAAAkAAAAHABEAAQAAAAkAAAAHABAAAQAAAAkAAAAHAA8AAQAAAAkAAAAGABIAAQAFAAkAAwAGABEAAQAAAAkAAgAGABAAAQAFAAkAAwAGAA8AAQAAAAoAAAAKABMAAQAAAAkAAAAJABMAAQAAAAkAAAAIABMAAQAAAAkAAAAHABMAAQAAAAkAAAAGABMAAQAAAAkAAgALABMAAQAAAAkAAAANABMAAQAAAAkAAAANABIAAQABAAoAAQAMABMAAQAAAAkAAAAMABIAAQALAAkAAAAQABMAAQAAAAoAAQAPABMAAQANAAkAAAAOABMAAQANAAkAAAAIAA4AAQAAAAoAAQAHAA4AAQABAAoAAAAZABMAAQAFAAkABAAZABIAAQAAAAkAAQAZABEAAQABAAoAAQAYABMAAQAAAAkAAAAYABIAAQAAAAkAAAAYABEAAQAFAAkAAAAXABMAAQAAAAkAAgAXABIAAQAAAAkAAgAXABEAAQABAAoAAAA=")
 
-[node name="Collectibles" type="Node" parent="." index="10" unique_id=801665094]
-unique_name_in_owner = true
-
-[node name="Marker2D" type="Marker2D" parent="Collectibles" index="0" unique_id=1932013637]
+[node name="Marker2D" type="Marker2D" parent="Collectibles/Markers" parent_id_path=PackedInt32Array(683986567) index="0" unique_id=1932013637]
 position = Vector2(104, 232)
 
-[node name="Marker2D2" type="Marker2D" parent="Collectibles" index="1" unique_id=477854322]
+[node name="Marker2D2" type="Marker2D" parent="Collectibles/Markers" parent_id_path=PackedInt32Array(683986567) index="1" unique_id=477854322]
 position = Vector2(128, 216)
 
-[node name="Marker2D3" type="Marker2D" parent="Collectibles" index="2" unique_id=1728326575]
-position = Vector2(184, 232)
+[node name="Marker2D3" type="Marker2D" parent="Collectibles/Markers" parent_id_path=PackedInt32Array(683986567) index="2" unique_id=1728326575]
+position = Vector2(568, 311)
+
+[node name="Tutorials" type="Node" parent="." index="11" unique_id=369113991]
+unique_name_in_owner = true
+script = ExtResource("3_36boo")
+
+[node name="Croak" type="TextureRect" parent="Tutorials" index="0" unique_id=1961380595]
+custom_maximum_size = Vector2(20, 20)
+offset_left = 472.0
+offset_top = 104.0
+offset_right = 492.0
+offset_bottom = 124.0
+texture = SubResource("Texture2D_36boo")
+
+[node name="LookDown" type="TextureRect" parent="Tutorials" index="1" unique_id=1223735179]
+custom_maximum_size = Vector2(20, 20)
+offset_left = 496.0
+offset_top = 104.0
+offset_right = 516.0
+offset_bottom = 124.0
+texture = SubResource("Texture2D_tpitt")
+
+[node name="MoveRight" type="TextureRect" parent="Tutorials" index="2" unique_id=2132601463]
+custom_maximum_size = Vector2(20, 20)
+offset_left = 124.0
+offset_top = 281.0
+offset_right = 144.0
+offset_bottom = 301.0
+texture = SubResource("Texture2D_55ivs")
+
+[node name="Jump" type="TextureRect" parent="Tutorials" index="3" unique_id=626831690]
+custom_maximum_size = Vector2(20, 20)
+offset_left = 352.0
+offset_top = 264.0
+offset_right = 372.0
+offset_bottom = 284.0
+texture = SubResource("Texture2D_ajyw2")
+
+[node name="MoveLeft" type="TextureRect" parent="Tutorials" index="4" unique_id=1061205077]
+custom_maximum_size = Vector2(20, 20)
+offset_left = 104.0
+offset_top = 281.0
+offset_right = 124.0
+offset_bottom = 301.0
+texture = SubResource("Texture2D_j3pel")

@@ -168,7 +168,6 @@ text = "QUIT"
 
 [node name="CreditsOverlay" type="PanelContainer" parent="." unique_id=434422712]
 unique_name_in_owner = true
-visible = false
 layout_mode = 0
 offset_right = 640.0
 offset_bottom = 360.0
@@ -198,7 +197,7 @@ uppercase = true
 [node name="AINoticeLabel" type="Label" parent="CreditsOverlay/MarginContainer/VBoxContainer" unique_id=1396601326]
 custom_minimum_size = Vector2(1, 1)
 layout_mode = 2
-theme_override_font_sizes/font_size = 10
+theme_type_variation = &"LabelSmall"
 text = "This game is 100% organic, AI free, entirely made by humans."
 horizontal_alignment = 1
 vertical_alignment = 3
@@ -207,6 +206,7 @@ justification_flags = 227
 
 [node name="NoticeLabel" type="Label" parent="CreditsOverlay/MarginContainer/VBoxContainer" unique_id=1039041349]
 layout_mode = 2
+theme_type_variation = &"LabelSmall"
 theme_override_font_sizes/font_size = 8
 text = "(underlined text in these lists is a link to the creator)"
 horizontal_alignment = 1
@@ -226,6 +226,7 @@ metadata/_tab_index = 0
 [node name="Dev" type="RichTextLabel" parent="CreditsOverlay/MarginContainer/VBoxContainer/Credits/Dev" unique_id=327166651]
 unique_name_in_owner = true
 layout_mode = 2
+theme = ExtResource("5_ho8vd")
 bbcode_enabled = true
 script = ExtResource("5_sx51y")
 markdown_text = "placeholder"

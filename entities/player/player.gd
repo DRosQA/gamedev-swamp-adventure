@@ -1,5 +1,7 @@
 class_name Player extends Node
 
+signal player_croaked
+
 enum Animations {
 	IDLE,
 	WALK,
@@ -10,6 +12,15 @@ enum Animations {
 
 const _max_camera_offset_y: float = 50
 const _camera_movement_speed: float = 2
+const _jump_sounds: Array[String] = [
+	"uid://dpmdlcjcilgpk",
+	"uid://cr5oxnj5bc54g",
+	"uid://8qrceivqwt6k",
+	"uid://dg1f68x3s686e",
+	"uid://d34p72uft1wh4",
+	]
+const croak_sfx_uid: String = "uid://dhgywv4kdhkpd"
+const death_sfx_uid: String = "uid://jsdr6cdgcw3u"
 
 @export_category("Components")
 @export var JUMP_COMPONENT: JumpComponent
@@ -20,17 +31,16 @@ const _camera_movement_speed: float = 2
 @export var CHARACTER_BODY: CharacterBody2D
 @export var SPRITE: AnimatedSprite2D
 
-var jump_sfx_uid: String = "uid://dkbb1j7xiso5h"
-var croak_sfx_uid: String = "uid://dhgywv4kdhkpd"
-var death_sfx_uid: String = "uid://jsdr6cdgcw3u"
 var _can_move: bool = false
 var _is_airborne: bool = false
 var _should_reverb: bool = false
+var camera_range
 
 @onready var CAMERA: Camera2D = %Camera2D
 
 
 func _ready() -> void:
+	camera_range = CAMERA.get_viewport_rect()
 	GRAVITY_COMPONENT.set_jump_gravity(
 		JUMP_COMPONENT.JUMP_MAX_HEIGHT,
 		JUMP_COMPONENT.jump_time_to_apex,
@@ -53,6 +63,7 @@ func _process(_delta: float) -> void:
 	ANIMATION_COMPONENT.handle_animations(
 		CHARACTER_BODY.velocity,
 		INPUT_COMPONENT.get_jump_input())
+	camera_range = CAMERA.get_viewport_rect()
 
 
 func _physics_process(delta: float) -> void:
@@ -88,7 +99,7 @@ func _on_player_landed() -> void:
 
 func _on_player_jumped() -> void:
 	ANIMATION_COMPONENT.animate_sprite(ANIMATION_COMPONENT.Animations.JUMP)
-	AudioManager.play_sound(jump_sfx_uid)
+	AudioManager.play_sound(_jump_sounds.pick_random())
 
 
 func _check_if_airborne() -> bool:
@@ -104,7 +115,7 @@ func _handle_croaking(want_to_croak: bool) -> void:
 		AudioManager.play_sound(croak_sfx_uid)
 		ANIMATION_COMPONENT.animate_sprite(ANIMATION_COMPONENT.Animations.CROAK)
 		await SPRITE.animation_finished
-		EventsBus.player_croaked.emit()
+		player_croaked.emit()
 		_can_move = true
 
 
