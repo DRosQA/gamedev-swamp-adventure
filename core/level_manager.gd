@@ -44,10 +44,8 @@ func load_level(level_to_load: int) -> void:
 	await SceneLoader.scene_loaded
 	current_level_packed = SceneLoader.get_loaded_resource()
 	current_level = _init_level()
-	# -1 for reloads
-	if level_to_load != -1:
-		_set_level_author()
-		_set_level_name(level_to_load)
+	_set_level_author()
+	_set_level_name(level_to_load)
 	level_loaded.emit()
 
 
@@ -67,10 +65,6 @@ func end_level() -> void:
 func _on_item_collected() -> void:
 	current_score += 1
 	AudioManager.play_sound(_item_collection_sounds.pick_random())
-
-
-func toggle_pause_current_level(pause: bool) -> void:
-	get_tree().paused = pause
 
 
 func reload_current_level() -> void:

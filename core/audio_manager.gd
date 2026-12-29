@@ -62,7 +62,16 @@ func play_ambiance(sound_uid: String) -> void:
 
 func play_music(soundUid: String) -> void:
 	_music.stream = load(soundUid)
+	_music.stream_paused = false
 	_music.play()
+
+
+func pause_music() -> void:
+	_music.stream_paused = true
+
+
+func resume_music() -> void:
+	_music.stream_paused = false
 
 
 func ui_button_clicked()-> void:

@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cp0aarrtpn4a2"]
+
+[ext_resource type="Script" uid="uid://cas3vwmitkxr4" path="res://core/components/tutorial_component.gd" id="1_jd3d2"]
+[ext_resource type="Script" uid="uid://bxiw0g64w4qds" path="res://addons/controller_icons/objects/ControllerIconTexture.gd" id="2_c47wr"]
+
+[sub_resource type="Texture2D" id="Texture2D_36boo"]
+resource_local_to_scene = true
+resource_name = ""
+script = ExtResource("2_c47wr")
+path = "croak"
+metadata/_custom_type_script = "uid://bxiw0g64w4qds"
+
+[node name="TutorialsComponent" type="Node2D" unique_id=1124148722 groups=["tutorial_prompts"]]
+script = ExtResource("1_jd3d2")
+
+[node name="Prompt" type="TextureRect" parent="." unique_id=1186504979]
+custom_maximum_size = Vector2(20, 20)
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+texture = SubResource("Texture2D_36boo")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1174593004]
+
+[node name="Timer" type="Timer" parent="." unique_id=707055459]
+wait_time = 2.0
+autostart = true
+
+[connection signal="screen_entered" from="VisibleOnScreenNotifier2D" to="." method="_on_tutorial_visible"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_tutorial_not_visible"]

@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://ddvygidux5lbv" path="res://core/game.gd" id="1_cjuek"]
 [ext_resource type="Script" uid="uid://1gn1gs4r6bpy" path="res://core/ui_manager.gd" id="2_5sg27"]
 [ext_resource type="Script" uid="uid://c6lxaw4d1m4cu" path="res://core/level_manager.gd" id="3_8xnxh"]
-[ext_resource type="PackedScene" uid="uid://cejwph86rds0l" path="res://ui/pause_menu_component.tscn" id="3_a04qp"]
-[ext_resource type="PackedScene" uid="uid://c3wfby2gukv87" path="res://ui/level_ui.tscn" id="4_cjuek"]
+[ext_resource type="PackedScene" uid="uid://cejwph86rds0l" path="res://core/components/ui/Menus/pause_menu_component.tscn" id="3_a04qp"]
+[ext_resource type="PackedScene" uid="uid://c3wfby2gukv87" path="res://core/components/ui/Panels/level_ui.tscn" id="4_cjuek"]
 [ext_resource type="PackedScene" uid="uid://diu4m4xbplxs" path="res://entities/player/player.tscn" id="5_sjcnv"]
 
 [node name="GameMain" type="Node" unique_id=1188978762]

@@ -4,26 +4,17 @@ extends Control
 const menu_music_uid: String = "uid://b2au7umkmtcu8"
 const game_scene_UID: String = "uid://d0syuhjbojpi4"
 
-@export_group("Credits")
-@export_file var dev_credits
-@export_file var audio_credits
-@export_file var sprite_credits
-@export_file var art_credits
-@export_file var ui_credits
+@export var credits_scene_packed: PackedScene
 
+var credits_scene: Node
 var game_name: String = ProjectSettings.get_setting("application/config/name")
-
-@onready var credits: Node = %CreditsOverlay
 
 
 func _ready() -> void:
-	credits.visible = false
 	%TitleLabel.text = game_name
-	%Dev.display_file(dev_credits)
-	%Audio.display_file(audio_credits)
-	%Art.display_file(art_credits)
-	%Sprites.display_file(sprite_credits)
-	%UI.display_file(ui_credits)
+	%CreditsButton.visible = false
+	if credits_scene_packed != null:
+		%CreditsButton.visible = true
 
 
 func _enter_tree() -> void:
@@ -34,8 +25,8 @@ func _enter_tree() -> void:
 
 
 func _on_quit_button_pressed() -> void:
-	if credits.visible == true:
-		credits.visible = false
+	if credits_scene != null:
+		credits_scene.queue_free()
 		return
 	get_tree().quit()
 
@@ -43,18 +34,14 @@ func _on_quit_button_pressed() -> void:
 ## load Credits Scene
 func _on_credits_button_pressed() -> void:
 	AudioManager.ui_button_clicked()
-	credits.visible = true
+	credits_scene = credits_scene_packed.instantiate()
+	add_child(credits_scene)
 
 
 ## start new game
 func _on_start_button_pressed() -> void:
 	AudioManager.ui_button_clicked()
 	SceneLoader.load_scene(game_scene_UID)
-
-
-func _on_back_button_pressed() -> void:
-	AudioManager.ui_button_clicked()
-	credits.visible = false
 
 
 func _on_meta_clicked(meta):

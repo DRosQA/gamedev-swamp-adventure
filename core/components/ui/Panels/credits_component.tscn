@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://bhf4f2dvvxaxu"]
+
+[ext_resource type="Script" uid="uid://bv434n4c4jel3" path="res://core/components/ui/Panels/credits_component.gd" id="1_00mab"]
+[ext_resource type="Theme" uid="uid://va163udheh38" path="res://assets/styles/main_theme.tres" id="1_dv1dc"]
+
+[node name="CreditsOverlay" type="PanelContainer" unique_id=598383161]
+offset_right = 640.0
+offset_bottom = 360.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_00mab")
+credits_dir_path = "res://assets/text/credits/"
+test = "res://assets/text/credits/ui.md"
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2012251337]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=77133233]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TitlePanel" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=279051604]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"SolidPanel"
+
+[node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer/TitlePanel" unique_id=906955976]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme = ExtResource("1_dv1dc")
+theme_type_variation = &"ButtonSmall"
+text = "CLOSE"
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/VBoxContainer/TitlePanel" unique_id=254067598]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "CREDITS"
+horizontal_alignment = 1
+vertical_alignment = 3
+uppercase = true
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=614464736]
+layout_mode = 2
+theme = ExtResource("1_dv1dc")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer" unique_id=1518821869]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/MarginContainer" unique_id=296442544]
+layout_mode = 2
+theme = ExtResource("1_dv1dc")
+
+[node name="AINoticeLabel" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1470192809]
+custom_minimum_size = Vector2(1, 1)
+layout_mode = 2
+theme = ExtResource("1_dv1dc")
+theme_type_variation = &"LabelSmall"
+text = "This game is 100% organic, AI free, entirely made by humans."
+horizontal_alignment = 1
+vertical_alignment = 3
+autowrap_mode = 3
+justification_flags = 227
+
+[node name="NoCreditsNotice" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=1044712263]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme = ExtResource("1_dv1dc")
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/NoCreditsNotice" unique_id=910964748]
+layout_mode = 2
+text = "Credits couldn't be loaded. Sorry!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Credits" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=546836651]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Credits" unique_id=293229512]
+layout_mode = 2
+theme = ExtResource("1_dv1dc")
+theme_override_constants/separation = 2
+
+[node name="CreditsTabs" type="TabContainer" parent="MarginContainer/VBoxContainer/Credits/VBoxContainer" unique_id=139477589]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="NoticeLabel" type="Label" parent="MarginContainer/VBoxContainer/Credits/VBoxContainer" unique_id=464258959]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme = ExtResource("1_dv1dc")
+theme_type_variation = &"LabelSmall"
+theme_override_font_sizes/font_size = 6
+text = "(underlined text in these lists is a link to the creator)"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/TitlePanel/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="tab_changed" from="MarginContainer/VBoxContainer/Credits/VBoxContainer/CreditsTabs" to="." method="_on_credits_tabs_tab_changed"]

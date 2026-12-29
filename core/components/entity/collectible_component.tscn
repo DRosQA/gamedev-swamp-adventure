@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ccto66whqn56f"]
 
-[ext_resource type="Script" uid="uid://5uyg4d62s3l1" path="res://entities/collectible_component.gd" id="1_mtn84"]
+[ext_resource type="Script" uid="uid://5uyg4d62s3l1" path="res://core/components/entity/collectible_component.gd" id="1_mtn84"]
 [ext_resource type="Texture2D" uid="uid://cla0u5aklddff" path="res://assets/sprites/collectibles/01.png" id="2_43suj"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_u0ya7"]
@@ -9,17 +9,6 @@ radius = 8.0
 [node name="CollectibleComponent" type="Node2D" unique_id=499911800 groups=["collectibles"]]
 script = ExtResource("1_mtn84")
 metadata/_edit_group_ = true
-
-[node name="Control" type="Control" parent="." unique_id=221676941]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Sprite2D" type="Sprite2D" parent="Control" unique_id=1221049091]
-unique_name_in_owner = true
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_43suj")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1102568940]
 collision_layer = 0
@@ -30,6 +19,21 @@ scale = Vector2(0.7, 0.7)
 shape = SubResource("CircleShape2D_u0ya7")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1217470640]
+
+[node name="Timer" type="Timer" parent="." unique_id=1506693203]
+autostart = true
+
+[node name="Control" type="Control" parent="." unique_id=2139266753]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Control" unique_id=1221049091]
+unique_name_in_owner = true
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_43suj")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="screen_entered" from="VisibleOnScreenNotifier2D" to="." method="_on_collectible_visible"]

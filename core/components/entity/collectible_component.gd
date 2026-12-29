@@ -29,12 +29,24 @@ var sprites: Array[Texture2D] = [
 	_12,
 	_13,
 ]
-var should_wiggle: bool = false
+
+@onready var _timer: Timer = $Timer
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	%Sprite2D.texture = sprites.pick_random()
+
+
+func _process(_delta: float) -> void:
+	_wiggle_collectible()
+
+
+func _wiggle_collectible() -> void:
+	await _timer.timeout
+	## Animate plugin can only animate Controls, so I put the sprite into a Control node
+	Animate.wiggle(%Control, randi_range(1, 2))
+	_timer.start(randf_range(2.0, 5.0))
 
 
 func _on_area_2d_body_entered(body: Node) -> void:
@@ -46,11 +58,10 @@ func _on_area_2d_body_entered(body: Node) -> void:
 
 
 func _on_collectible_visible() -> void:
-	should_wiggle = true
-	while should_wiggle:
-		await get_tree().create_timer(randf_range(2.0, 5.0)).timeout
-		Animate.wiggle($Control, randi_range(1, 2))
+	set_process(true)
+	_timer.start(randf_range(0.1, 0.5))
+	_wiggle_collectible()
 
 
 func _on_collectible_invisible() -> void:
-	should_wiggle = false
+	set_process(false)

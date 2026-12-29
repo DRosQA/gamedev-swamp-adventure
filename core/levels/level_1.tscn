@@ -1,8 +1,8 @@
 [gd_scene format=4 uid="uid://fpdsorj2260"]
 
-[ext_resource type="PackedScene" uid="uid://c7yhpkxwk16ei" path="res://core/levels/level_components/level_component.tscn" id="1_etnt5"]
-[ext_resource type="PackedScene" uid="uid://ccto66whqn56f" path="res://entities/collectible_component.tscn" id="2_5n7q2"]
-[ext_resource type="PackedScene" uid="uid://cp0aarrtpn4a2" path="res://core/components/tutorials_component.tscn" id="3_crxpn"]
+[ext_resource type="PackedScene" uid="uid://c7yhpkxwk16ei" path="res://core/components/level/level_component.tscn" id="1_etnt5"]
+[ext_resource type="PackedScene" uid="uid://ccto66whqn56f" path="res://core/components/entity/collectible_component.tscn" id="2_5n7q2"]
+[ext_resource type="PackedScene" uid="uid://cp0aarrtpn4a2" path="res://core/components/tutorial_component.tscn" id="3_crxpn"]
 
 [node name="Level_1" unique_id=1669613363 instance=ExtResource("1_etnt5")]
 collectible = ExtResource("2_5n7q2")
@@ -19,5 +19,32 @@ position = Vector2(128, 216)
 [node name="Marker2D3" type="Marker2D" parent="Collectibles" parent_id_path=PackedInt32Array(569913624) index="2" unique_id=1728326575 groups=["spawn_markers"]]
 position = Vector2(568, 311)
 
-[node name="Tutorials" parent="." index="11" unique_id=251951248 instance=ExtResource("3_crxpn")]
-unique_name_in_owner = true
+[node name="Tutorials" type="Node" parent="." index="11" unique_id=2102283171]
+
+[node name="Croak" parent="Tutorials" index="0" unique_id=1124148722 instance=ExtResource("3_crxpn")]
+position = Vector2(320, 304)
+action = "croak"
+
+[node name="Sprint" parent="Tutorials" index="1" unique_id=1551018094 instance=ExtResource("3_crxpn")]
+position = Vector2(392, 248)
+action = "sprint"
+
+[node name="Left" parent="Tutorials" index="2" unique_id=723854448 instance=ExtResource("3_crxpn")]
+position = Vector2(56, 216)
+action = "move_left"
+
+[node name="Right" parent="Tutorials" index="3" unique_id=1599965687 instance=ExtResource("3_crxpn")]
+position = Vector2(104, 216)
+action = "move_right"
+
+[node name="Right2" parent="Tutorials" index="4" unique_id=1455248893 instance=ExtResource("3_crxpn")]
+position = Vector2(416, 248)
+action = "move_right"
+
+[node name="Jump" parent="Tutorials" index="5" unique_id=932719988 instance=ExtResource("3_crxpn")]
+position = Vector2(80, 192)
+action = "jump"
+
+[node name="LookDown" parent="Tutorials" index="6" unique_id=686501294 instance=ExtResource("3_crxpn")]
+position = Vector2(296, 304)
+action = "look_down"

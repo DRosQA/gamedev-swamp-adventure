@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c3wfby2gukv87"]
 
 [ext_resource type="Theme" uid="uid://va163udheh38" path="res://assets/styles/main_theme.tres" id="1_pf3gj"]
-[ext_resource type="Script" uid="uid://b3w8mnhsb7rc3" path="res://ui/level_ui.gd" id="1_utfi2"]
+[ext_resource type="Script" uid="uid://b3w8mnhsb7rc3" path="res://core/components/ui/Panels/level_ui.gd" id="1_utfi2"]
 [ext_resource type="Texture2D" uid="uid://gjraweifkyko" path="res://assets/sprites/collectibles/fruit.png" id="2_mghd1"]
 [ext_resource type="Texture2D" uid="uid://b8wqd51rh4wri" path="res://assets/ui/clock-regular.png" id="4_mghd1"]
 

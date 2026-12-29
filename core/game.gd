@@ -24,15 +24,9 @@ func launch_level(level_id: int = 1) -> void:
 	)
 
 
-func _on_game_paused(should_pause: bool) -> void:
-	_level_manager.toggle_pause_current_level(should_pause)
-
-
 func _on_level_restarted() -> void:
 	_level_manager.reload_current_level()
-	_ui_manager.resume_game()
 
 
 func _connect_component_signals()-> void:
-	_ui_manager.game_paused.connect(_on_game_paused.bind())
 	EventsBus.level_restarted.connect(_on_level_restarted)

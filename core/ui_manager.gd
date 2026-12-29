@@ -1,7 +1,5 @@
 extends Node
 
-signal game_paused(paused: bool)
-
 @export var pause_menu_packed: PackedScene
 @export var level_ui_packed: PackedScene
 
@@ -19,7 +17,7 @@ func _ready() -> void:
 	_pause_menu = pause_menu_packed.instantiate()
 	_level_ui = level_ui_packed.instantiate()
 	add_child(_level_ui)
-	_connect_component_singals()
+	#_connect_component_singals()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -58,10 +56,12 @@ func _update_level_ui()-> void:
 func _handle_pausing() -> void:
 	if Input.is_action_just_pressed("ui_cancel"):
 		if not _pause_menu.is_inside_tree():
-			_pause_game()
+			self.add_child(_pause_menu)
+			_pause_menu.pause_game()
+			print("paused")
 			_update_pause_menu()
 			return
-		resume_game()
+		_pause_menu.resume_game()
 
 
 func _update_pause_menu() -> void:
@@ -71,20 +71,22 @@ func _update_pause_menu() -> void:
 	_pause_menu.seconds.text = str(_current_time_seconds).pad_zeros(2)
 	_pause_menu.score.text = str(_current_level_score)
 
-
-func _pause_game() -> void:
-	game_paused.emit(true)
-	self.add_child(_pause_menu)
-
-
-func resume_game() -> void:
-	game_paused.emit(false)
-	# must be awaited or else the tweens don't finish playing
-	@warning_ignore("redundant_await")
-	await _pause_menu._exit_tree()
-	#self.remove_child(_pause_menu)
-	self.call_deferred("remove_child", _pause_menu)
+#
+#func _pause_game() -> void:
+	#game_paused.emit(true)
+	#self.add_child(_pause_menu)
+#
+#
+#func resume_game() -> void:
+	#game_paused.emit(false)
 
 
-func _connect_component_singals() -> void:
-	_pause_menu.resume_pressed.connect(resume_game)
+	## must be awaited or else the tweens don't finish playing
+	# @warning_ignore("redundant_await")
+	#await _pause_menu._exit_tree()
+	## self.remove_child(_pause_menu)
+	#self.call_deferred("remove_child", _pause_menu)
+#
+#
+#func _connect_component_singals() -> void:
+	#_pause_menu.resume_pressed.connect(resume_game)

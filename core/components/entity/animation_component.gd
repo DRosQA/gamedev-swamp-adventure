@@ -43,10 +43,7 @@ func _get_animation(velocity: Vector2, has_jumped: bool) -> Animations:
 	return Animations.IDLE
 
 
-func handle_animations(
-	velocity: Vector2,
-	has_jumped: bool
-) -> void:
+func handle_animations(velocity: Vector2, has_jumped: bool) -> void:
 	## flip the sprite according to x velocity IF the velocity is not 0
 	## at 0, leave flip as it is, i.e. the last direction the sprite was facing
 	sprite.flip_h = sprite.flip_h if velocity.x == 0 else velocity.x < 0

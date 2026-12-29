@@ -10,7 +10,7 @@ enum Animations {
 	CROAK,
 }
 
-const _max_camera_offset_y: float = 50
+const _max_camera_offset_y: int = 50
 const _camera_movement_speed: float = 2
 const _jump_sounds: Array[String] = [
 	"uid://dpmdlcjcilgpk",
@@ -34,13 +34,14 @@ const death_sfx_uid: String = "uid://jsdr6cdgcw3u"
 var _can_move: bool = false
 var _is_airborne: bool = false
 var _should_reverb: bool = false
-var camera_range
+var _target_camera_offset: int = 0
+var _sprint_toggle: bool = false
+var _is_sprinting: bool = false
 
 @onready var CAMERA: Camera2D = %Camera2D
 
 
 func _ready() -> void:
-	camera_range = CAMERA.get_viewport_rect()
 	GRAVITY_COMPONENT.set_jump_gravity(
 		JUMP_COMPONENT.JUMP_MAX_HEIGHT,
 		JUMP_COMPONENT.jump_time_to_apex,
@@ -56,15 +57,16 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if _can_move:
+		if _sprint_toggle and INPUT_COMPONENT.get_sprint_input(_sprint_toggle):
+			print("sprint toggled")
+			_is_sprinting = not _is_sprinting
+			print(_is_sprinting)
 		_handle_croaking(INPUT_COMPONENT.get_interaction_input())
-	_handle_looking_down(
-		INPUT_COMPONENT.get_down_input_hold(),
-		INPUT_COMPONENT.get_down_input_release(),
-	)
-	ANIMATION_COMPONENT.handle_animations(
-		CHARACTER_BODY.velocity,
-		INPUT_COMPONENT.get_jump_input())
-	camera_range = CAMERA.get_viewport_rect()
+		ANIMATION_COMPONENT.handle_animations(
+			CHARACTER_BODY.velocity,
+			INPUT_COMPONENT.get_jump_input())
+	_handle_looking_down(INPUT_COMPONENT.get_down_input_hold())
+	_handle_camera_offset(_target_camera_offset)
 
 
 func _physics_process(delta: float) -> void:
@@ -76,10 +78,10 @@ func _physics_process(delta: float) -> void:
 		CHARACTER_BODY,
 		INPUT_COMPONENT.input_horizontal_direction,
 		_is_airborne,
-		INPUT_COMPONENT.get_sprint_input()
-	)
+		_is_sprinting or INPUT_COMPONENT.get_sprint_input(_sprint_toggle)
+		)
 		JUMP_COMPONENT.handle_jump(CHARACTER_BODY, _is_airborne, INPUT_COMPONENT.get_jump_input())
-	CHARACTER_BODY.move_and_slide()
+		CHARACTER_BODY.move_and_slide()
 
 
 func set_camera_limits(limits_array: Array[int]) -> void:
@@ -110,7 +112,7 @@ func _check_if_airborne() -> bool:
 func _handle_croaking(want_to_croak: bool) -> void:
 	if _is_airborne or CAMERA.offset.y != 0:
 		return
-	if want_to_croak:
+	if want_to_croak and _can_move:
 		_can_move = false
 		CHARACTER_BODY.velocity.x = 0.0
 		AudioManager.play_sound(croak_sfx_uid)
@@ -120,15 +122,18 @@ func _handle_croaking(want_to_croak: bool) -> void:
 		_can_move = true
 
 
-func _handle_looking_down(is_looking_down: bool, straighten_up: bool) -> void:
+func _handle_looking_down(is_looking_down: bool) -> void:
 	if _is_airborne:
 		return
-	var target_offset = 0
-	if straighten_up:
+	if not is_looking_down and CAMERA.offset.y != 0:
+		_target_camera_offset = 0
 		ANIMATION_COMPONENT.animate_sprite(ANIMATION_COMPONENT.Animations.IDLE, true)
 		_can_move = true
 	if is_looking_down:
 		_can_move = false
-		target_offset = _max_camera_offset_y
+		_target_camera_offset = _max_camera_offset_y
 		ANIMATION_COMPONENT.animate_sprite(ANIMATION_COMPONENT.Animations.LOOK_DOWN)
+
+
+func _handle_camera_offset(target_offset: int) -> void:
 	CAMERA.offset.y = move_toward(CAMERA.offset.y, target_offset, _camera_movement_speed)

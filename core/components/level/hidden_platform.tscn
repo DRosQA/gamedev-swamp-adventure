@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bne5t87mfqlkb"]
 
-[ext_resource type="Script" uid="uid://47u8mbmwuddc" path="res://core/levels/level_components/hidden_platform.gd" id="1_o7v82"]
+[ext_resource type="Script" uid="uid://47u8mbmwuddc" path="res://core/components/level/hidden_platform.gd" id="1_o7v82"]
 [ext_resource type="Texture2D" uid="uid://ddv2l0d0sbbj6" path="res://assets/tiles/stringstar_faded.png" id="2_pry0x"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vre3r"]

@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://cejwph86rds0l"]
 
-[ext_resource type="Script" uid="uid://dswe55mfapawi" path="res://ui/pause_menu_component.gd" id="1_0bnjv"]
+[ext_resource type="Script" uid="uid://dswe55mfapawi" path="res://core/components/ui/Menus/pause_menu_component.gd" id="1_0bnjv"]
 [ext_resource type="Theme" uid="uid://va163udheh38" path="res://assets/styles/main_theme.tres" id="1_1s0x2"]
 [ext_resource type="Texture2D" uid="uid://b8wqd51rh4wri" path="res://assets/ui/clock-regular.png" id="3_2hiu4"]
 [ext_resource type="Texture2D" uid="uid://gjraweifkyko" path="res://assets/sprites/collectibles/fruit.png" id="3_j7o0b"]
 
 [node name="PauseMenuComponent" type="Node" unique_id=8626476]
+process_mode = 2
 script = ExtResource("1_0bnjv")
 
 [node name="Overlay" type="PanelContainer" parent="." unique_id=1775065966]

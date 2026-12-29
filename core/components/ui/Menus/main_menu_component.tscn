@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://dqbue8swtynn7"]
+
+[ext_resource type="Script" uid="uid://bgdfx7t6ffjht" path="res://core/components/ui/Menus/main_menu_component.gd" id="1_whhmt"]
+[ext_resource type="Texture2D" uid="uid://bmemcl3fj0pfc" path="res://assets/background/parallax_forest_middle.png" id="3_p0odq"]
+[ext_resource type="Texture2D" uid="uid://b0kgfgevqjdea" path="res://assets/background/parallax_forest_light.png" id="4_1nt8d"]
+[ext_resource type="Theme" uid="uid://va163udheh38" path="res://assets/styles/main_theme.tres" id="5_ho8vd"]
+[ext_resource type="Texture2D" uid="uid://cv5fyokkct2m4" path="res://assets/background/parallax_forest_front.png" id="5_swfpx"]
+[ext_resource type="PackedScene" uid="uid://bhf4f2dvvxaxu" path="res://core/components/ui/Panels/credits_component.tscn" id="6_whhmt"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_1nt8d"]
+keycode = 4194309
+
+[sub_resource type="Shortcut" id="Shortcut_1nt8d"]
+events = [SubResource("InputEventKey_1nt8d")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_swfpx"]
+keycode = 4194305
+
+[sub_resource type="Shortcut" id="Shortcut_swfpx"]
+events = [SubResource("InputEventKey_swfpx")]
+
+[node name="MenuMain" type="Control" unique_id=1022701860]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_whhmt")
+credits_scene_packed = ExtResource("6_whhmt")
+metadata/_edit_use_anchors_ = true
+metadata/_edit_lock_ = true
+
+[node name="Background" type="Control" parent="." unique_id=1467979125]
+anchors_preset = 0
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
+
+[node name="TreesBack" type="TextureRect" parent="Background" unique_id=1858684693]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+texture = ExtResource("3_p0odq")
+
+[node name="LightRays" type="TextureRect" parent="Background" unique_id=652073592]
+modulate = Color(1, 1, 1, 0.3882353)
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+texture = ExtResource("4_1nt8d")
+
+[node name="TextureRect" type="TextureRect" parent="Background" unique_id=704264085]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+texture = ExtResource("5_swfpx")
+expand_mode = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=576232048]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_right = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1298862019]
+layout_mode = 2
+
+[node name="TitlePanel" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=438622117]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 2
+theme = ExtResource("5_ho8vd")
+theme_type_variation = &"SolidPanel"
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/VBoxContainer/TitlePanel" unique_id=116485183]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "title"
+horizontal_alignment = 1
+vertical_alignment = 3
+uppercase = true
+
+[node name="Menu" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=841496960]
+unique_name_in_owner = true
+process_mode = 3
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="MenuButtons" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Menu" unique_id=1122241293]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="StartButton" type="Button" parent="MarginContainer/VBoxContainer/Menu/MenuButtons" unique_id=1370306011]
+layout_mode = 2
+size_flags_vertical = 4
+shortcut = SubResource("Shortcut_1nt8d")
+text = "NEW GAME"
+
+[node name="LoadButton" type="Button" parent="MarginContainer/VBoxContainer/Menu/MenuButtons" unique_id=1713523643]
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "coming soon"
+disabled = true
+text = "LOAD"
+
+[node name="OptionsButton" type="Button" parent="MarginContainer/VBoxContainer/Menu/MenuButtons" unique_id=1100014201]
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "coming soon"
+disabled = true
+text = "OPTIONS"
+
+[node name="CreditsButton" type="Button" parent="MarginContainer/VBoxContainer/Menu/MenuButtons" unique_id=1738638140]
+unique_name_in_owner = true
+layout_mode = 2
+text = "CREDITS"
+
+[node name="QuitButton" type="Button" parent="MarginContainer/VBoxContainer/Menu/MenuButtons" unique_id=256444820]
+layout_mode = 2
+shortcut = SubResource("Shortcut_swfpx")
+text = "QUIT"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Menu/MenuButtons/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Menu/MenuButtons/CreditsButton" to="." method="_on_credits_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Menu/MenuButtons/QuitButton" to="." method="_on_quit_button_pressed"]

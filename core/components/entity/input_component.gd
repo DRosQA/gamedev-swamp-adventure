@@ -6,14 +6,16 @@ var input_horizontal_direction: float = 0.0
 
 
 func _process(_delta: float) -> void:
-	input_horizontal_direction = Input.get_axis("ui_left", "ui_right")
+	input_horizontal_direction = Input.get_axis("move_left", "move_right")
 
 
 func get_jump_input() -> bool:
-	return Input.is_action_just_pressed("ui_up")
+	return Input.is_action_just_pressed("jump")
 
 
-func get_sprint_input() -> bool:
+func get_sprint_input(toggle_mode: bool) -> bool:
+	if toggle_mode:
+		return Input.is_action_just_pressed("sprint")
 	return Input.is_action_pressed("sprint")
 
 
@@ -22,8 +24,4 @@ func get_interaction_input() -> bool:
 
 
 func get_down_input_hold() -> bool:
-	return Input.is_action_pressed("ui_down")
-
-
-func get_down_input_release() -> bool:
-	return Input.is_action_just_released("ui_down")
+	return Input.is_action_pressed("look_down")
